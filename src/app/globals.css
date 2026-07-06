@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+:root {
+  /* ---------------------------------------------------------------
+     Brand color — the deep teal from the logo, plus its full scale
+     from the base (900/950, darkest) up to the lightest tint (50).
+     --------------------------------------------------------------- */
+  --brand-950: #062725;
+  --brand-900: #0d3b3a; /* base brand color (matches the logo) */
+  --brand-800: #14514e;
+  --brand-700: #1c6763;
+  --brand-600: #257e78;
+  --brand-500: #2f958e;
+  --brand-400: #52b0a9;
+  --brand-300: #82cac4;
+  --brand-200: #b4e0dc;
+  --brand-100: #d9efed;
+  --brand-50: #f0f8f7; /* lightest */
+
+  /* Semantic tokens */
+  --background: #ffffff;
+  --foreground: #0d3b3a;
+  --primary: var(--brand-900);
+  --primary-foreground: #ffffff;
+  --accent: var(--brand-500);
+  --muted: var(--brand-50);
+  --border: var(--brand-100);
+}
+
+@theme inline {
+  /* Expose the brand scale as Tailwind utilities: bg-brand-500, text-brand-50, etc. */
+  --color-brand-950: var(--brand-950);
+  --color-brand-900: var(--brand-900);
+  --color-brand-800: var(--brand-800);
+  --color-brand-700: var(--brand-700);
+  --color-brand-600: var(--brand-600);
+  --color-brand-500: var(--brand-500);
+  --color-brand-400: var(--brand-400);
+  --color-brand-300: var(--brand-300);
+  --color-brand-200: var(--brand-200);
+  --color-brand-100: var(--brand-100);
+  --color-brand-50: var(--brand-50);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  /* Fonts */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-poppins), sans-serif;
+  --font-accent: var(--font-caveat), ui-serif, cursive;
+
+  /* ---------------------------------------------------------------
+     Fluid type scale — each size clamps between a mobile min and a
+     desktop max, scaling smoothly with the viewport (no breakpoints).
+     min = smallest (mobile) · preferred = viewport-relative · max = desktop
+     --------------------------------------------------------------- */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.38vw, 1.375rem);
+  --text-xl: clamp(1.25rem, 1.13rem + 0.6vw, 1.75rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
+  --text-3xl: clamp(1.875rem, 1.55rem + 1.6vw, 3rem);
+  --text-4xl: clamp(2.25rem, 1.75rem + 2.5vw, 3.75rem);
+  --text-5xl: clamp(2.75rem, 2rem + 3.75vw, 4.75rem);
+  --text-6xl: clamp(3.5rem, 2.4rem + 5.5vw, 6rem);
+
+  /* Marquee animation (translate one full copy for a seamless loop) */
+  --animate-marquee: marquee 40s linear infinite;
+  /* EKG pulse traveling along the footer heartbeat line */
+  --animate-ekg: ekg-flow 3.4s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ekg-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -2000;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #062725;
+    --foreground: #f0f8f7;
+    --primary: var(--brand-400);
+    --primary-foreground: #062725;
+    --muted: #0d3b3a;
+    --border: #14514e;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+/* Headings use the main display font (Bricolage Grotesque) by default. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* Accent / handwriting font for key words — use with class="font-accent". */
+.font-accent {
+  font-family: var(--font-accent);
+  font-weight: 600;
+}

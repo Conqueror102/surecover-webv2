@@ -1,0 +1,299 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  CheckmarkCircle02Icon,
+  Tick02Icon,
+} from "@hugeicons/core-free-icons";
+import { cn } from "@/lib/utils";
+import { Logo } from "@/components/layout/Logo";
+import type { ApplyConfig, Field } from "./configs";
+
+function FieldInput({
+  field,
+  value,
+  onChange,
+}: {
+  field: Field;
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const base =
+    "w-full rounded-xl border border-brand-100 bg-white px-4 py-3 text-[15px] text-brand-950 placeholder:text-brand-950/35 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/25";
+
+  return (
+    <div className={field.full ? "sm:col-span-2" : ""}>
+      <label className="mb-1.5 block text-sm font-medium text-brand-950">
+        {field.label}
+      </label>
+      {field.type === "textarea" ? (
+        <textarea
+          rows={4}
+          placeholder={field.placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className={cn(base, "resize-none")}
+        />
+      ) : field.type === "select" ? (
+        <select
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className={cn(base, value ? "" : "text-brand-950/40")}
+        >
+          <option value="">Select…</option>
+          {field.options?.map((o) => (
+            <option key={o} value={o} className="text-brand-950">
+              {o}
+            </option>
+          ))}
+        </select>
+      ) : field.type === "file" ? (
+        <label className="flex cursor-pointer items-center justify-center rounded-xl border border-dashed border-brand-200 bg-white px-4 py-6 text-sm text-brand-950/55 transition-colors hover:border-brand-400 hover:bg-brand-50">
+          <input
+            type="file"
+            className="hidden"
+            onChange={(e) => onChange(e.target.files?.[0]?.name ?? "")}
+          />
+          {value ? (
+            <span className="font-medium text-brand-700">{value}</span>
+          ) : (
+            "Click to upload (PDF, JPG or PNG)"
+          )}
+        </label>
+      ) : (
+        <input
+          type={field.type}
+          placeholder={field.placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className={base}
+        />
+      )}
+    </div>
+  );
+}
+
+export function ApplyWizard({ config }: { config: ApplyConfig }) {
+  const total = config.steps.length; // + review at index === total
+  const [index, setIndex] = useState(0);
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const isReview = index === total;
+  const set = (id: string, v: string) => setValues((p) => ({ ...p, [id]: v }));
+
+  const allFields = config.steps.flatMap((s) => s.fields);
+
+  return (
+    <div className="min-h-screen bg-brand-50">
+      {/* Top bar */}
+      <div className="border-b border-brand-100 bg-white">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+          <Logo />
+          <Link
+            href="/"
+            className="text-sm font-medium text-brand-950/55 transition-colors hover:text-brand-950"
+          >
+            Back to site
+          </Link>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-5xl px-5 py-8 sm:py-12 lg:grid lg:grid-cols-[260px_1fr] lg:gap-12">
+        {/* Left rail */}
+        <aside className="hidden lg:block">
+          <h1 className="text-xl font-bold tracking-tight text-brand-950">
+            {config.title}
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-brand-950/55">
+            {config.intro}
+          </p>
+          <ol className="mt-8 space-y-1">
+            {config.steps.map((s, i) => {
+              const state =
+                i < index || submitted ? "done" : i === index && !isReview ? "active" : "todo";
+              return (
+                <li key={s.title} className="flex items-center gap-3 py-1.5">
+                  <span
+                    className={cn(
+                      "grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-bold",
+                      state === "done"
+                        ? "bg-brand-500 text-white"
+                        : state === "active"
+                          ? "bg-brand-950 text-white"
+                          : "bg-brand-100 text-brand-950/50"
+                    )}
+                  >
+                    {state === "done" ? (
+                      <HugeiconsIcon icon={Tick02Icon} size={14} strokeWidth={2.5} />
+                    ) : (
+                      i + 1
+                    )}
+                  </span>
+                  <span
+                    className={cn(
+                      "text-sm",
+                      state === "todo" ? "text-brand-950/45" : "font-medium text-brand-950"
+                    )}
+                  >
+                    {s.title}
+                  </span>
+                </li>
+              );
+            })}
+            <li className="flex items-center gap-3 py-1.5">
+              <span
+                className={cn(
+                  "grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-bold",
+                  isReview || submitted ? "bg-brand-950 text-white" : "bg-brand-100 text-brand-950/50"
+                )}
+              >
+                {total + 1}
+              </span>
+              <span className={cn("text-sm", isReview || submitted ? "font-medium text-brand-950" : "text-brand-950/45")}>
+                Review &amp; submit
+              </span>
+            </li>
+          </ol>
+          <p className="mt-8 text-xs text-brand-950/45">
+            Questions?{" "}
+            <a href={`mailto:${config.contactEmail}`} className="underline hover:text-brand-700">
+              {config.contactEmail}
+            </a>
+          </p>
+        </aside>
+
+        {/* Main */}
+        <main>
+          {submitted ? (
+            <div className="rounded-[1.75rem] border border-brand-100 bg-white p-8 text-center sm:p-12">
+              <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand-50 text-brand-500">
+                <HugeiconsIcon icon={CheckmarkCircle02Icon} size={36} strokeWidth={1.8} />
+              </span>
+              <h2 className="mt-6 text-2xl font-bold tracking-tight text-brand-950">
+                Application received
+              </h2>
+              <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-brand-950/60">
+                Thank you. Our team will verify your details and get back to you.
+                Most applications are reviewed within 48 hours.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand-950 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-800"
+                >
+                  Back to home
+                </Link>
+                <a
+                  href={`mailto:${config.contactEmail}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-brand-200 px-6 py-3 text-sm font-medium text-brand-950 transition-colors hover:bg-white"
+                >
+                  Contact us
+                </a>
+              </div>
+            </div>
+          ) : (
+            <div>
+              {/* Progress bar */}
+              <div className="mb-6">
+                <div className="flex items-center justify-between text-xs font-medium text-brand-950/50">
+                  <span>
+                    Step {index + 1} of {total + 1}
+                  </span>
+                  <span>{Math.round(((index + 1) / (total + 1)) * 100)}%</span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-brand-100">
+                  <div
+                    className="h-full rounded-full bg-brand-500 transition-all duration-500"
+                    style={{ width: `${((index + 1) / (total + 1)) * 100}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="rounded-[1.75rem] border border-brand-100 bg-white p-6 sm:p-8">
+                {isReview ? (
+                  <>
+                    <h2 className="text-xl font-bold text-brand-950">
+                      Review &amp; submit
+                    </h2>
+                    <p className="mt-1 text-sm text-brand-950/55">
+                      Check your details before submitting.
+                    </p>
+                    <dl className="mt-6 divide-y divide-brand-100">
+                      {allFields.map((f) => (
+                        <div key={f.id} className="flex items-start justify-between gap-4 py-3">
+                          <dt className="text-sm text-brand-950/55">{f.label}</dt>
+                          <dd className="max-w-[60%] truncate text-right text-sm font-medium text-brand-950">
+                            {values[f.id] || "—"}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </>
+                ) : (
+                  <>
+                    <h2 className="text-xl font-bold text-brand-950">
+                      {config.steps[index].title}
+                    </h2>
+                    {config.steps[index].subtitle && (
+                      <p className="mt-1 text-sm text-brand-950/55">
+                        {config.steps[index].subtitle}
+                      </p>
+                    )}
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                      {config.steps[index].fields.map((f) => (
+                        <FieldInput
+                          key={f.id}
+                          field={f}
+                          value={values[f.id] ?? ""}
+                          onChange={(v) => set(f.id, v)}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
+
+                {/* Nav */}
+                <div className="mt-8 flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setIndex((i) => Math.max(0, i - 1))}
+                    disabled={index === 0}
+                    className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium text-brand-950/60 transition-colors hover:text-brand-950 disabled:pointer-events-none disabled:opacity-0"
+                  >
+                    <HugeiconsIcon icon={ArrowLeft01Icon} size={16} strokeWidth={2} />
+                    Back
+                  </button>
+
+                  {isReview ? (
+                    <button
+                      type="button"
+                      onClick={() => setSubmitted(true)}
+                      className="inline-flex items-center gap-2 rounded-full bg-brand-950 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-800"
+                    >
+                      Submit application
+                      <HugeiconsIcon icon={CheckmarkCircle02Icon} size={18} strokeWidth={2} />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setIndex((i) => Math.min(total, i + 1))}
+                      className="inline-flex items-center gap-2 rounded-full bg-brand-950 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-800"
+                    >
+                      Continue
+                      <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}
