@@ -1,7 +1,15 @@
 export type Field = {
   id: string;
   label: string;
-  type: "text" | "email" | "tel" | "number" | "select" | "textarea" | "file";
+  type:
+    | "text"
+    | "email"
+    | "tel"
+    | "number"
+    | "select"
+    | "textarea"
+    | "file"
+    | "checkbox";
   placeholder?: string;
   options?: string[];
   full?: boolean;
@@ -15,38 +23,49 @@ export type Step = {
 
 export type ApplyConfig = {
   role: string;
+  /** Short label for the role selector (e.g. "Doctor"). */
+  label: string;
   title: string;
   intro: string;
   contactEmail: string;
+  /** Waitlist flows show waitlist-appropriate confirmation copy. */
+  waitlist?: boolean;
   steps: Step[];
 };
 
 export const applyConfigs: Record<string, ApplyConfig> = {
   doctor: {
     role: "doctor",
-    title: "Apply as a Doctor",
+    label: "Doctor",
+    waitlist: true,
+    title: "Join the Doctor Waitlist",
     intro:
-      "Build your own private practice online. This takes about 10 minutes — you go live in 48–72 hours after verification.",
+      "Be first in line when sureCova opens to doctors in your region. Takes about 3 minutes — full onboarding happens in the app.",
     contactEmail: "doctors@surecova.com",
     steps: [
       {
-        title: "Personal details",
-        subtitle: "How patients and our team will reach you.",
+        title: "Core details",
+        subtitle: "The essentials to verify your practice.",
         fields: [
           { id: "fullName", label: "Full name", type: "text", placeholder: "Dr. Jane Doe" },
-          { id: "email", label: "Email address", type: "email", placeholder: "you@email.com" },
+          { id: "email", label: "Email", type: "email", placeholder: "you@email.com" },
           { id: "phone", label: "Phone number", type: "tel", placeholder: "+234 …" },
-          { id: "country", label: "Country of practice", type: "text", placeholder: "Nigeria" },
-        ],
-      },
-      {
-        title: "Credentials",
-        subtitle: "We verify every doctor before going live.",
-        fields: [
           { id: "license", label: "Medical license number", type: "text", placeholder: "License no." },
           {
+            id: "issuingBody",
+            label: "Issuing body (MDCN or equivalent)",
+            type: "text",
+            placeholder: "MDCN",
+          },
+          {
+            id: "jurisdiction",
+            label: "Country / jurisdiction of licensure",
+            type: "text",
+            placeholder: "Nigeria",
+          },
+          {
             id: "specialty",
-            label: "Primary specialty",
+            label: "Specialty of practice",
             type: "select",
             options: [
               "Cardiology",
@@ -59,27 +78,68 @@ export const applyConfigs: Record<string, ApplyConfig> = {
               "Other",
             ],
           },
-          { id: "experience", label: "Years of experience", type: "number", placeholder: "12" },
-          { id: "licenseFile", label: "Upload license / certificate", type: "file", full: true },
+          { id: "years", label: "Years in practice", type: "number", placeholder: "12" },
         ],
       },
       {
         title: "Your practice",
-        subtitle: "You set your rate and your schedule.",
         fields: [
-          { id: "rate", label: "Monthly rate (USD)", type: "number", placeholder: "25" },
-          { id: "languages", label: "Languages", type: "text", placeholder: "English, Igbo" },
           {
-            id: "response",
-            label: "Response window",
+            id: "crossBorder",
+            label:
+              "Do you currently see patients who travel or live across borders?",
             type: "select",
-            options: ["Within 2 hours", "Within 6 hours", "Within 24 hours"],
+            options: ["Yes", "No"],
+            full: true,
           },
           {
-            id: "bio",
-            label: "Short bio",
-            type: "textarea",
-            placeholder: "Tell patients about your focus and approach…",
+            id: "interest",
+            label: "Interested in",
+            type: "select",
+            options: [
+              "Personal Doctor role",
+              "Prescribing Doctor role",
+              "Both",
+            ],
+          },
+          {
+            id: "setting",
+            label: "Practice setting",
+            type: "select",
+            options: [
+              "Private clinic",
+              "Hospital",
+              "Existing telemedicine",
+              "NGO / locum",
+            ],
+          },
+          {
+            id: "availability",
+            label: "Availability",
+            type: "select",
+            options: ["Full-time", "Part-time", "Weekends only"],
+          },
+        ],
+      },
+      {
+        title: "A little more",
+        fields: [
+          {
+            id: "why",
+            label: "Why sureCova?",
+            type: "select",
+            options: [
+              "Extra income",
+              "Flexible hours",
+              "Interest in chronic care",
+              "Other",
+            ],
+          },
+          {
+            id: "referral",
+            label: "How did you hear about us?",
+            type: "text",
+            placeholder: "LinkedIn, a colleague…",
             full: true,
           },
         ],
@@ -89,33 +149,88 @@ export const applyConfigs: Record<string, ApplyConfig> = {
 
   pharmacist: {
     role: "pharmacist",
-    title: "Pharmacist Referral Application",
+    label: "Pharmacist",
+    waitlist: true,
+    title: "Join the Pharmacist Waitlist",
     intro:
-      "Open exclusively to licensed pharmacists and pharmacy technicians. Verified within 48 hours.",
+      "Be first in line for the sureCova referral & fulfillment program. Takes about 3 minutes.",
     contactEmail: "hello@surecova.com",
     steps: [
       {
-        title: "Your details",
+        title: "Core details",
         fields: [
           { id: "fullName", label: "Full name", type: "text", placeholder: "Jane Doe" },
-          { id: "email", label: "Email address", type: "email", placeholder: "you@email.com" },
-          { id: "phone", label: "Phone number", type: "tel", placeholder: "+234 …" },
+          { id: "email", label: "Email", type: "email", placeholder: "you@email.com" },
+          { id: "phone", label: "Phone", type: "tel", placeholder: "+234 …" },
+          { id: "pcnNo", label: "PCN license number", type: "text", placeholder: "PCN/…" },
+          { id: "pcnExpiry", label: "PCN license expiry", type: "text", placeholder: "MM/YYYY" },
+          { id: "pharmacy", label: "Pharmacy name", type: "text", placeholder: "City Pharmacy" },
           {
-            id: "role",
-            label: "Role",
+            id: "address",
+            label: "Pharmacy address",
+            type: "text",
+            placeholder: "Street, city",
+            full: true,
+          },
+          {
+            id: "pharmacyType",
+            label: "Pharmacy type",
             type: "select",
-            options: ["Pharmacist", "Pharmacy technician"],
+            options: ["Community", "Hospital-affiliated", "Chain", "Independent"],
+          },
+          {
+            id: "premisesNo",
+            label: "PCN premises registration number",
+            type: "text",
+            placeholder: "Premises no.",
           },
         ],
       },
       {
-        title: "Pharmacy & verification",
-        subtitle: "We verify with your registration certificate.",
+        title: "Your pharmacy",
         fields: [
-          { id: "pharmacy", label: "Pharmacy name", type: "text", placeholder: "City Pharmacy" },
-          { id: "regNo", label: "Registration certificate no.", type: "text", placeholder: "Reg no." },
-          { id: "country", label: "Country", type: "text", placeholder: "Ghana" },
-          { id: "certFile", label: "Upload registration certificate", type: "file", full: true },
+          {
+            id: "chronic",
+            label:
+              "Do you serve a lot of chronic-disease patients (diabetic, hypertensive, etc.)?",
+            type: "select",
+            options: ["Yes", "No"],
+            full: true,
+          },
+          {
+            id: "volume",
+            label: "Estimated daily patient volume",
+            type: "number",
+            placeholder: "80",
+          },
+          {
+            id: "interest",
+            label: "Interested in",
+            type: "select",
+            options: ["Referral program", "Fulfillment partner", "Both"],
+          },
+        ],
+      },
+      {
+        title: "A little more",
+        fields: [
+          {
+            id: "why",
+            label: "Why sureCova?",
+            type: "select",
+            options: [
+              "Extra income via referrals",
+              "Partnership opportunity",
+              "Other",
+            ],
+          },
+          {
+            id: "referral",
+            label: "How did you hear about us?",
+            type: "text",
+            placeholder: "A colleague, social media…",
+            full: true,
+          },
         ],
       },
     ],
@@ -123,6 +238,7 @@ export const applyConfigs: Record<string, ApplyConfig> = {
 
   hospital: {
     role: "hospital",
+    label: "Hospital",
     title: "Hospital Partnership Application",
     intro:
       "Become the continuity-of-care infrastructure for your discharged patients. Our team will follow up to configure your subdomain.",

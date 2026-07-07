@@ -3,7 +3,7 @@ import {
   Notification01Icon,
   GridViewIcon,
   Message01Icon,
-  Calendar03Icon,
+  Video01Icon,
   File01Icon,
   MedicineBottle01Icon,
   ArrowRight01Icon,
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 const actions: { icon: IconSvgElement; label: string }[] = [
   { icon: Message01Icon, label: "Message" },
-  { icon: Calendar03Icon, label: "Book" },
+  { icon: Video01Icon, label: "Chat" },
   { icon: File01Icon, label: "Records" },
   { icon: MedicineBottle01Icon, label: "Refill" },
 ];
@@ -29,14 +29,14 @@ const specialists: {
   {
     initials: "AO",
     name: "Dr. Adaeze Okoro",
-    specialty: "Cardiologist",
+    specialty: "Heart Doctor",
     status: "Online",
     online: true,
   },
   {
     initials: "KM",
     name: "Dr. Kwame Mensah",
-    specialty: "Endocrinologist",
+    specialty: "Diabetes Doctor",
     status: "Replies < 2h",
     online: false,
   },
@@ -94,7 +94,7 @@ export function PhoneMockup({ className }: { className?: string }) {
             <div className="absolute -right-6 -top-8 h-24 w-24 rounded-full bg-brand-400/20 blur-xl" />
             <p className="text-[11px] text-brand-100/80">Your personal doctor</p>
             <p className="mt-1 text-lg font-semibold leading-tight">Dr. Adaeze Okoro</p>
-            <p className="text-xs text-brand-100/80">Cardiologist · Lagos ⇄ London</p>
+            <p className="text-xs text-brand-100/80">Heart Doctor · Lagos ⇄ London</p>
             <div className="mt-3 flex items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-1 text-[10px] font-medium">
                 <HugeiconsIcon icon={CheckmarkBadge01Icon} size={12} strokeWidth={2} />

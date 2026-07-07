@@ -16,6 +16,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 import { Container } from "@/components/ui/Container";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { IncomeCalculator } from "@/features/for-doctors/IncomeCalculator";
 
 export const metadata: Metadata = {
@@ -112,10 +113,10 @@ export default function ForDoctorsPage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/apply/doctor"
+                  href="/waitlist?role=doctor"
                   className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-brand-950 transition-colors hover:bg-brand-100"
                 >
-                  Apply as a Doctor
+                  Join the Doctors Waitlist
                   <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
                 </Link>
                 <a
@@ -193,22 +194,21 @@ export default function ForDoctorsPage() {
               </h2>
             </div>
 
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:gap-5">
+            <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:gap-5" stagger={0.08}>
               {values.map((v) => (
-                <div
-                  key={v.title}
-                  className="group rounded-2xl border border-brand-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-900/5 sm:p-8"
-                >
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-colors duration-300 group-hover:bg-brand-500 group-hover:text-white">
-                    <HugeiconsIcon icon={v.icon} size={24} strokeWidth={1.8} />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold text-brand-950">{v.title}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-brand-950/60">
-                    {v.desc}
-                  </p>
-                </div>
+                <StaggerItem key={v.title}>
+                  <div className="group h-full rounded-2xl border border-brand-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-900/5 sm:p-8">
+                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white">
+                      <HugeiconsIcon icon={v.icon} size={24} strokeWidth={1.8} />
+                    </span>
+                    <h3 className="mt-5 text-lg font-bold text-brand-950">{v.title}</h3>
+                    <p className="mt-2 text-[14px] leading-relaxed text-brand-950/60">
+                      {v.desc}
+                    </p>
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </div>
         </Container>
       </section>
@@ -232,27 +232,26 @@ export default function ForDoctorsPage() {
               </h2>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-3">
+            <Stagger className="mt-12 grid gap-5 md:grid-cols-3" stagger={0.1}>
               {steps.map((step, i) => (
-                <div
-                  key={step.title}
-                  className="relative rounded-2xl border border-brand-100 bg-white p-7"
-                >
-                  <span className="text-sm font-bold text-brand-300">
-                    0{i + 1}
-                  </span>
-                  <span className="mt-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-950 text-white">
-                    <HugeiconsIcon icon={step.icon} size={20} strokeWidth={1.8} />
-                  </span>
-                  <h3 className="mt-4 text-base font-bold text-brand-950">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-brand-950/60">
-                    {step.desc}
-                  </p>
-                </div>
+                <StaggerItem key={step.title}>
+                  <div className="group relative h-full rounded-2xl border border-brand-100 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/5">
+                    <span className="text-sm font-bold text-brand-300">
+                      0{i + 1}
+                    </span>
+                    <span className="mt-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-950 text-white transition-transform duration-300 group-hover:scale-110">
+                      <HugeiconsIcon icon={step.icon} size={20} strokeWidth={1.8} />
+                    </span>
+                    <h3 className="mt-4 text-base font-bold text-brand-950">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-brand-950/60">
+                      {step.desc}
+                    </p>
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </div>
         </Container>
       </section>
@@ -273,10 +272,10 @@ export default function ForDoctorsPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
-                href="/apply/doctor"
+                href="/waitlist?role=doctor"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-brand-950 transition-colors hover:bg-brand-100"
               >
-                Apply as a Doctor
+                Join the Doctors Waitlist
                 <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
               </Link>
               <a

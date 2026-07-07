@@ -16,6 +16,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 import { Container } from "@/components/ui/Container";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "For Hospitals — Partner with sureCova",
@@ -157,24 +158,23 @@ export default function ForHospitalsPage() {
             </div>
 
             {/* Benefits */}
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
               {benefits.map((b) => (
-                <div
-                  key={b.title}
-                  className="group rounded-2xl border border-brand-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/5"
-                >
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-colors duration-300 group-hover:bg-brand-500 group-hover:text-white">
-                    <HugeiconsIcon icon={b.icon} size={22} strokeWidth={1.8} />
-                  </span>
-                  <h3 className="mt-5 text-base font-bold text-brand-950">
-                    {b.title}
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-brand-950/60">
-                    {b.desc}
-                  </p>
-                </div>
+                <StaggerItem key={b.title}>
+                  <div className="group h-full rounded-2xl border border-brand-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/5">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white">
+                      <HugeiconsIcon icon={b.icon} size={22} strokeWidth={1.8} />
+                    </span>
+                    <h3 className="mt-5 text-base font-bold text-brand-950">
+                      {b.title}
+                    </h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-brand-950/60">
+                      {b.desc}
+                    </p>
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
 
             {/* Revenue split */}
             <div className="mt-6 grid gap-8 rounded-[1.75rem] bg-white p-8 ring-1 ring-brand-100 sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-14">
@@ -222,17 +222,17 @@ export default function ForHospitalsPage() {
                   Worked example
                 </p>
                 <p className="mt-2 text-sm text-brand-100/75">
-                  200 subscribers at ₦3,000 / month
+                  200 subscribers at ₦30,000 / month
                 </p>
                 <div className="mt-4 flex items-baseline gap-2">
                   <span className="text-3xl font-bold tracking-tight sm:text-4xl">
-                    ₦600,000
+                    ₦6,000,000
                   </span>
                   <span className="text-sm text-brand-200/70">collected / mo</span>
                 </div>
                 <div className="mt-5 rounded-xl bg-white/5 p-4 text-[13px] leading-relaxed text-brand-100/80">
                   After sureCova&apos;s 20%,{" "}
-                  <span className="font-semibold text-white">₦480,000</span> splits
+                  <span className="font-semibold text-white">₦4,800,000</span> splits
                   between your hospital and doctors at whatever percentages you
                   configure.
                 </div>
@@ -258,22 +258,21 @@ export default function ForHospitalsPage() {
               </h2>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2">
+            <Stagger className="mt-12 grid gap-5 md:grid-cols-2" stagger={0.1}>
               {paths.map((p) => (
-                <div
-                  key={p.title}
-                  className="group rounded-2xl border border-brand-100 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/5"
-                >
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-colors duration-300 group-hover:bg-brand-500 group-hover:text-white">
-                    <HugeiconsIcon icon={p.icon} size={24} strokeWidth={1.8} />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold text-brand-950">{p.title}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-brand-950/60">
-                    {p.desc}
-                  </p>
-                </div>
+                <StaggerItem key={p.title}>
+                  <div className="group h-full rounded-2xl border border-brand-100 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/5">
+                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white">
+                      <HugeiconsIcon icon={p.icon} size={24} strokeWidth={1.8} />
+                    </span>
+                    <h3 className="mt-5 text-lg font-bold text-brand-950">{p.title}</h3>
+                    <p className="mt-2 text-[14px] leading-relaxed text-brand-950/60">
+                      {p.desc}
+                    </p>
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </div>
         </Container>
       </section>

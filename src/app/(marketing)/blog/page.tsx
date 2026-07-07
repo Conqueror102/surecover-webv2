@@ -7,6 +7,7 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/ui/Container";
 import { posts, formatDate } from "@/features/blog/posts";
 import { PostCard } from "@/features/blog/PostCard";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "Blog | sureCova",
@@ -97,11 +98,16 @@ export default function BlogPage() {
             </Link>
 
             {/* Grid */}
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <Stagger
+              className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+              stagger={0.08}
+            >
               {rest.map((p) => (
-                <PostCard key={p.slug} post={p} />
+                <StaggerItem key={p.slug}>
+                  <PostCard post={p} />
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </div>
         </Container>
       </section>

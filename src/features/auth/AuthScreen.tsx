@@ -77,11 +77,11 @@ export function AuthScreen() {
       </div>
 
       <div className="relative w-full max-w-5xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-brand-900/10 ring-1 ring-brand-100">
-        <div className="relative min-h-[38rem]">
-          {/* ── Form panel ─────────────────────────────── */}
+        <div className="relative">
+          {/* ── Form panel (in flow — the card grows to fit it) ── */}
           <div
             className={cn(
-              "flex flex-col justify-center p-7 sm:p-10 lg:absolute lg:inset-y-0 lg:left-0 lg:w-1/2 lg:p-12 lg:transition-transform lg:duration-700 lg:ease-in-out",
+              "flex flex-col justify-center p-7 sm:p-10 lg:w-1/2 lg:p-12 lg:transition-transform lg:duration-700 lg:ease-in-out",
               isSignup ? "lg:translate-x-full" : "lg:translate-x-0"
             )}
           >

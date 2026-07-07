@@ -9,6 +9,7 @@ import type { IconSvgElement } from "@hugeicons/react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/motion/Reveal";
 
 type Step = {
   num: string;
@@ -34,7 +35,7 @@ const steps: Step[] = [
   {
     num: "03",
     title: "Walk into any pharmacy",
-    desc: "Your prescription is valid where you live. Fill it at any pharmacy near you — no questions asked.",
+    desc: "Your prescription is valid where you live. Fill it at any pharmacy near you.",
     fill: "radial-gradient(circle at 50% 12%, #2f958e 0%, transparent 44%), radial-gradient(circle at 28% 88%, #257e78 0%, transparent 46%), repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1.5px, transparent 1.5px, transparent 18px), linear-gradient(150deg, #0d3b3a 0%, #041d1c 100%)",
   },
 ];
@@ -52,7 +53,7 @@ export function HowItWorksSection() {
       <Container className="max-w-none px-0 sm:px-0 lg:px-0">
         <div className="px-5 sm:px-14">
           {/* Intro */}
-          <div className="max-w-xl">
+          <Reveal className="max-w-xl">
             <span className="text-[13px] font-semibold uppercase tracking-wide text-brand-500">
               Our two doctor model
             </span>
@@ -64,17 +65,16 @@ export function HowItWorksSection() {
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-brand-950/65">
               For the first time, you can subscribe to a specialist anywhere in the
-              world who is the right fit for your exact condition — not just the
-              closest available option.
+              world who is the right fit for your exact condition.
             </p>
-          </div>
+          </Reveal>
 
           {/* Alternating rows: text ↔ image-filled number */}
           <div className="mt-16 space-y-14 lg:mt-20 lg:space-y-6">
             {steps.map((step, i) => {
               const numberFirst = i % 2 === 1;
               return (
-                <div
+                <Reveal
                   key={step.num}
                   className="grid items-center gap-6 lg:grid-cols-2 lg:gap-16"
                 >
@@ -117,7 +117,7 @@ export function HowItWorksSection() {
                       {step.desc}
                     </p>
                   </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>

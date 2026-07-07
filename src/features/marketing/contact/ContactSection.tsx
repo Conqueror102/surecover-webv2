@@ -9,6 +9,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/motion/Reveal";
 
 type Contact = {
   icon: IconSvgElement;
@@ -71,7 +72,7 @@ export function ContactSection() {
       <Container className="max-w-none px-0 sm:px-0 lg:px-0">
         <div className="grid gap-12 px-5 sm:px-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
           {/* Left: heading + contact details */}
-          <div>
+          <Reveal>
             <span className="text-[13px] font-semibold uppercase tracking-wide text-brand-500">
               Contact Us
             </span>
@@ -115,10 +116,10 @@ export function ContactSection() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
           {/* Right: form card */}
-          <div className="rounded-[2rem] bg-brand-50 p-6 sm:p-9">
+          <Reveal className="rounded-[2rem] bg-brand-50 p-6 sm:p-9" delay={0.1}>
             <form className="space-y-5">
               {fields.map((field) => (
                 <div key={field.id}>
@@ -162,7 +163,7 @@ export function ContactSection() {
                 <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
               </button>
             </form>
-          </div>
+          </Reveal>
         </div>
       </Container>
     </section>

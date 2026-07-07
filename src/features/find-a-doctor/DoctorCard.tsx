@@ -18,7 +18,7 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
           alt={doctor.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
         />
         {/* Rate badge — top-left */}
         <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-sm font-bold text-brand-950 shadow-sm backdrop-blur">

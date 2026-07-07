@@ -12,6 +12,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 import { Container } from "@/components/ui/Container";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "For Pharmacists — Pharmacy Referral Program | sureCova",
@@ -66,10 +67,10 @@ export default function ForPharmaciesPage() {
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:justify-start">
                 <Link
-                  href="/apply/pharmacist"
+                  href="/waitlist?role=pharmacist"
                   className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-brand-950 transition-colors hover:bg-brand-100"
                 >
-                  Apply Here
+                  Join the Waitlist
                   <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
                 </Link>
                 <a
@@ -114,29 +115,28 @@ export default function ForPharmaciesPage() {
               </h2>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-3">
+            <Stagger className="mt-12 grid gap-5 md:grid-cols-3" stagger={0.1}>
               {steps.map((step, i) => (
-                <div
-                  key={step.title}
-                  className="rounded-2xl border border-brand-100 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/5"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600">
-                      <HugeiconsIcon icon={step.icon} size={22} strokeWidth={1.8} />
-                    </span>
-                    <span className="text-2xl font-bold text-brand-100">
-                      0{i + 1}
-                    </span>
+                <StaggerItem key={step.title}>
+                  <div className="group h-full rounded-2xl border border-brand-100 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/5">
+                    <div className="flex items-center justify-between">
+                      <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white">
+                        <HugeiconsIcon icon={step.icon} size={22} strokeWidth={1.8} />
+                      </span>
+                      <span className="text-2xl font-bold text-brand-100">
+                        0{i + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-base font-bold text-brand-950">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-brand-950/60">
+                      {step.desc}
+                    </p>
                   </div>
-                  <h3 className="mt-5 text-base font-bold text-brand-950">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-brand-950/60">
-                    {step.desc}
-                  </p>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
 
             {/* Commission highlight */}
             <div className="mt-6 flex flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-brand-50 p-8 sm:flex-row sm:items-center">
@@ -155,10 +155,10 @@ export default function ForPharmaciesPage() {
                 </div>
               </div>
               <Link
-                href="/apply/pharmacist"
+                href="/waitlist?role=pharmacist"
                 className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-950 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800"
               >
-                Apply Here
+                Join the Waitlist
                 <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
               </Link>
             </div>

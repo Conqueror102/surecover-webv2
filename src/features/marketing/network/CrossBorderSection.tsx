@@ -4,6 +4,7 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/motion/Reveal";
 import { FlagsMarquee } from "./FlagsMarquee";
 
 type Node = {
@@ -49,7 +50,7 @@ export function CrossBorderSection() {
     <section className="overflow-hidden bg-white px-4 py-12 sm:py-16">
       <Container className="max-w-none px-0 sm:px-0 lg:px-0">
         {/* Header — inner padding matches the hero text (px-9 / sm:px-14) */}
-        <div className="grid gap-6 px-5 sm:px-14 lg:grid-cols-2 lg:items-center lg:gap-12">
+        <Reveal className="grid gap-6 px-5 sm:px-14 lg:grid-cols-2 lg:items-center lg:gap-12">
           <div>
             <span className="text-[13px] font-semibold uppercase tracking-wide text-brand-500">
               Get your doctor
@@ -74,7 +75,7 @@ export function CrossBorderSection() {
               </Button>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Network hub */}
         <div className="relative mt-8 h-[440px] sm:h-[520px] lg:h-[560px]">

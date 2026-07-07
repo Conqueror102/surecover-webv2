@@ -230,3 +230,144 @@ export const privacyPolicy: LegalPolicy = {
     },
   ],
 };
+
+export const prescriptionPolicy: LegalPolicy = {
+  eyebrow: "Compliance",
+  title: "Prescription Policy",
+  description:
+    "How SureCova issues prescriptions under a two-doctor compliance structure — what we do and do not prescribe, and how cross-border prescriptions stay legally valid.",
+  effectiveDate: "Last updated: 1 July 2026",
+  emergencyNotice:
+    "SureCova is not an emergency medical service. If you are experiencing a medical emergency, seek immediate local emergency care.",
+  sections: [
+    {
+      title: "1. Our Prescribing Model",
+      body: [
+        "SureCova operates a two-doctor compliance structure for prescriptions. Your Personal Doctor manages your ongoing relationship, history, and care plan. A Licensed Prescribing Doctor — locally licensed in your jurisdiction — reviews and authorizes any prescription before it is issued.",
+        "When a prescription is clinically indicated, no prescription is issued without review and sign-off by a doctor licensed to prescribe in the patient's own country or state. Not every consultation results in a prescription, and a consultation is never a guarantee that one will be issued.",
+      ],
+    },
+    {
+      title: "2. What We Prescribe",
+      body: [
+        "Prescriptions on SureCova are limited to conditions manageable through consultation, history review, and follow-up — chronic conditions such as hypertension, diabetes, thyroid disorders, and similar conditions that do not require in-person physical examination or emergency intervention.",
+        "We do not prescribe:",
+      ],
+      bullets: [
+        "Controlled substances or narcotics.",
+        "Medications with high abuse potential.",
+        "Medications prohibited by local law.",
+        "Medications requiring in-person examination, diagnostic imaging, or lab work that cannot be verified remotely.",
+        "Medications requiring mandatory in-person assessment or ongoing physical monitoring.",
+      ],
+    },
+    {
+      title: "3. How a Prescription Is Issued",
+      body: [
+        "A prescription follows a defined path, and the prescribing doctor exercises independent medical judgment at every step — they are not obligated to issue a prescription based on the personal doctor's recommendation alone.",
+      ],
+      bullets: [
+        "Consultation with your personal doctor, including history and current symptoms or results.",
+        "Clinical documentation of the consultation.",
+        "Review by a locally licensed prescribing doctor in your jurisdiction.",
+        "Prescription issued only after this second-doctor review confirms it is appropriate and legally valid in your location.",
+      ],
+    },
+    {
+      title: "4. Cross-Border Compliance",
+      body: [
+        "Because prescribing laws differ by country and region, SureCova only issues a prescription once it has been confirmed valid under the laws of the patient's location. If local law requires an in-person consultation, additional verification, or a locally registered pharmacy for dispensing, SureCova will inform you before proceeding.",
+      ],
+    },
+    {
+      title: "5. Where Prescriptions Are Filled",
+      body: [
+        "Prescriptions are issued electronically and can generally be filled at licensed pharmacies that accept electronically issued prescriptions under applicable local law. Some jurisdictions maintain national e-prescription systems with additional requirements; SureCova will inform you if this affects your prescription.",
+      ],
+    },
+    {
+      title: "6. Prescription Renewals",
+      body: [
+        "Repeat or renewal prescriptions are never issued automatically. Every renewal requires fresh clinical review, and the prescribing doctor may request an updated consultation, current results, or additional history before renewing.",
+      ],
+    },
+    {
+      title: "7. Prescription Refusal",
+      body: [
+        "A prescribing doctor may decline to issue a prescription if the consultation does not provide sufficient clinical basis, if the medication requested falls outside the scope of remote care, or if local law prohibits remote prescribing for that condition. Patients will be informed of the reason and, where appropriate, referred for in-person care.",
+      ],
+    },
+    {
+      title: "8. Emergency Care",
+      body: [
+        "SureCova is not an emergency medical service. If you are experiencing a medical emergency, seek immediate local emergency care.",
+      ],
+    },
+    {
+      title: "9. Patient Responsibility",
+      body: [
+        "Patients are responsible for providing accurate medical history and for informing their doctor of any change in condition, other medications, or allergies. Misrepresentation of medical history may result in suspension of prescribing privileges on the platform.",
+      ],
+    },
+    {
+      title: "10. Data and Records",
+      body: [
+        "All prescriptions and the consultations behind them are retained as part of your medical record on SureCova, in line with our Privacy Policy.",
+      ],
+    },
+  ],
+};
+
+export const hipaaPolicy: LegalPolicy = {
+  eyebrow: "HIPAA & data security",
+  title: "Data Privacy & Security Standards",
+  description:
+    "SureCova was built with the same rigor around patient data protection that regulations like HIPAA (US), GDPR (EU), and NDPR (Nigeria) require — regardless of where our patients are located.",
+  effectiveDate: "Last updated: 1 July 2026",
+  sections: [
+    {
+      title: "Overview",
+      body: [
+        "SureCova was built with the same rigor around patient data protection that regulations like HIPAA (US), GDPR (EU), and NDPR (Nigeria) require, regardless of where our patients are located.",
+      ],
+    },
+    {
+      title: "What This Means in Practice",
+      bullets: [
+        "Encryption. All patient data is encrypted in transit and at rest using industry-standard encryption.",
+        "Authentication. Clinician accounts are protected by secure authentication measures, including multi-factor authentication.",
+        "Access controls. Only the clinicians directly involved in your care — your personal doctor and your prescribing doctor — can access your medical record. Internal staff access is role-based and logged.",
+        "Audit trails. Every access to your medical record is logged and auditable.",
+        "Data minimization. We collect only the health information necessary to provide your care.",
+        "Data retention. Medical records are retained for as long as required by applicable law and clinical record-keeping standards in the relevant jurisdiction.",
+        "Security monitoring. We continuously monitor our systems for unauthorized access and maintain incident response procedures to address potential security events.",
+        "Breach notification. In the unlikely event of a data breach affecting your information, we will notify you in line with applicable law in your jurisdiction.",
+        "Patient rights. You may request a copy of your medical record, request corrections, or request deletion of your data, subject to legal and clinical record-keeping requirements. Requests may be subject to identity verification before any records are released or modified.",
+      ],
+    },
+    {
+      title: "Cross-Border Data Transfers",
+      body: [
+        "Because SureCova supports cross-border care, patient data may be processed or accessed across jurisdictions. This only occurs with appropriate safeguards in place, and in compliance with applicable data protection laws governing cross-border transfer of health information.",
+      ],
+    },
+    {
+      title: "Infrastructure & Vendors",
+      body: [
+        "SureCova relies on cloud infrastructure and third-party service providers to operate the platform. All such providers are contractually required to protect patient information in line with the standards set out in this policy.",
+      ],
+    },
+    {
+      title: "Jurisdictional Compliance",
+      body: [
+        "SureCova complies with the data protection laws applicable to the jurisdictions in which it operates. We implement privacy and security safeguards aligned with internationally recognized standards, including principles reflected in Nigeria's Data Protection Regulation (NDPR), the EU General Data Protection Regulation (GDPR) where applicable, and HIPAA-aligned safeguards for relevant US-connected healthcare data.",
+      ],
+    },
+    {
+      title: "Third Parties",
+      body: [
+        "We do not sell patient data. Any third party involved in delivering your care, payment processing, or platform infrastructure is bound by data protection agreements consistent with the standards above.",
+      ],
+    },
+  ],
+};

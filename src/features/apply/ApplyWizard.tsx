@@ -25,6 +25,27 @@ function FieldInput({
   const base =
     "w-full rounded-xl border border-brand-100 bg-white px-4 py-3 text-[15px] text-brand-950 placeholder:text-brand-950/35 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/25";
 
+  if (field.type === "checkbox") {
+    return (
+      <label
+        className={cn(
+          "flex cursor-pointer items-start gap-3 rounded-xl border border-brand-100 bg-white p-4",
+          field.full ? "sm:col-span-2" : ""
+        )}
+      >
+        <input
+          type="checkbox"
+          checked={value === "yes"}
+          onChange={(e) => onChange(e.target.checked ? "yes" : "")}
+          className="mt-0.5 h-4 w-4 shrink-0 accent-brand-600"
+        />
+        <span className="text-sm leading-relaxed text-brand-950/70">
+          {field.label}
+        </span>
+      </label>
+    );
+  }
+
   return (
     <div className={field.full ? "sm:col-span-2" : ""}>
       <label className="mb-1.5 block text-sm font-medium text-brand-950">
@@ -77,7 +98,13 @@ function FieldInput({
   );
 }
 
-export function ApplyWizard({ config }: { config: ApplyConfig }) {
+export function ApplyWizard({
+  config,
+  onBack,
+}: {
+  config: ApplyConfig;
+  onBack?: () => void;
+}) {
   const total = config.steps.length; // + review at index === total
   const [index, setIndex] = useState(0);
   const [values, setValues] = useState<Record<string, string>>({});
@@ -94,12 +121,23 @@ export function ApplyWizard({ config }: { config: ApplyConfig }) {
       <div className="border-b border-brand-100 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
           <Logo />
-          <Link
-            href="/"
-            className="text-sm font-medium text-brand-950/55 transition-colors hover:text-brand-950"
-          >
-            Back to site
-          </Link>
+          <div className="flex items-center gap-4">
+            {onBack && (
+              <button
+                type="button"
+                onClick={onBack}
+                className="text-sm font-medium text-brand-950/55 transition-colors hover:text-brand-950"
+              >
+                Change role
+              </button>
+            )}
+            <Link
+              href="/"
+              className="text-sm font-medium text-brand-950/55 transition-colors hover:text-brand-950"
+            >
+              Back to site
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -175,11 +213,12 @@ export function ApplyWizard({ config }: { config: ApplyConfig }) {
                 <HugeiconsIcon icon={CheckmarkCircle02Icon} size={36} strokeWidth={1.8} />
               </span>
               <h2 className="mt-6 text-2xl font-bold tracking-tight text-brand-950">
-                Application received
+                {config.waitlist ? "You're on the waitlist" : "Application received"}
               </h2>
               <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-brand-950/60">
-                Thank you. Our team will verify your details and get back to you.
-                Most applications are reviewed within 48 hours.
+                {config.waitlist
+                  ? "Thanks for joining. We'll email you as soon as sureCova opens in your region — full onboarding happens in the app."
+                  : "Thank you. Our team will verify your details and get back to you. Most applications are reviewed within 48 hours."}
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link
@@ -275,7 +314,7 @@ export function ApplyWizard({ config }: { config: ApplyConfig }) {
                       onClick={() => setSubmitted(true)}
                       className="inline-flex items-center gap-2 rounded-full bg-brand-950 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-800"
                     >
-                      Submit application
+                      {config.waitlist ? "Join the waitlist" : "Submit application"}
                       <HugeiconsIcon icon={CheckmarkCircle02Icon} size={18} strokeWidth={2} />
                     </button>
                   ) : (

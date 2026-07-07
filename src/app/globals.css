@@ -5,6 +5,27 @@ html {
   scroll-padding-top: 6rem;
 }
 
+/* Micro-interaction: subtle press feedback on interactive elements */
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition-property: transform, color, background-color, border-color,
+      box-shadow, opacity;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-duration: 200ms;
+  }
+  button:not(:disabled):active,
+  a:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 :root {
   /* ---------------------------------------------------------------
      Brand color — the deep teal from the logo, plus its full scale
