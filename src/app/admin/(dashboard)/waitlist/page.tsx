@@ -26,7 +26,7 @@ export default async function WaitlistPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Waitlist Dashboard</h1>
+      <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">Waitlist Dashboard</h1>
 
       {/* Stats Row */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
@@ -60,13 +60,13 @@ export default async function WaitlistPage() {
                 <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Name
                 </th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th scope="col" className="hidden sm:table-cell px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Email
                 </th>
                 <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Role
                 </th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th scope="col" className="hidden md:table-cell px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Date Joined
                 </th>
                 <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -85,17 +85,22 @@ export default async function WaitlistPage() {
                       {entry.fullName}
                     </Link>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="hidden sm:table-cell px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     {entry.email}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 capitalize">
                     {entry.role}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="hidden md:table-cell px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     {dateFormatter.format(entry.createdAt)}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    <span className="inline-flex items-center rounded-full bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10 capitalize">
+                    <span className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset capitalize ${
+                      entry.status === 'approved' ? 'bg-green-50 text-green-700 ring-green-600/20' :
+                      entry.status === 'rejected' ? 'bg-red-50 text-red-700 ring-red-600/20' :
+                      entry.status === 'contacted' ? 'bg-yellow-50 text-yellow-700 ring-yellow-600/20' :
+                      'bg-blue-50 text-blue-700 ring-blue-700/10'
+                    }`}>
                       {entry.status}
                     </span>
                   </td>
@@ -104,7 +109,7 @@ export default async function WaitlistPage() {
                       href={`/admin/waitlist/${entry.id}`}
                       className="text-brand-600 hover:text-brand-900 font-semibold"
                     >
-                      View details
+                      View
                     </Link>
                   </td>
                 </tr>

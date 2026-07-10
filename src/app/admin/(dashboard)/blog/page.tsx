@@ -63,7 +63,7 @@ export default async function BlogAdminPage() {
                 <tr key={post.id} className="hover:bg-gray-50">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <div className="ml-4">
+                      <div>
                         <div className="text-sm font-medium text-gray-900">{post.title}</div>
                         <div className="text-sm text-gray-500 truncate max-w-xs">{post.slug}</div>
                       </div>

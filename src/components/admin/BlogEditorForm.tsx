@@ -72,15 +72,15 @@ export default function BlogEditorForm({ initialData }: { initialData: BlogPost 
 
   return (
     <div className="max-w-5xl mx-auto pb-12">
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
+        <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
           {data.id ? "Edit Post" : "New Post"}
         </h1>
         <div className="flex gap-3">
           <button
             onClick={() => handleSave(false)}
             disabled={saving}
-            className="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+            className="flex-1 sm:flex-none rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
           >
             {saving && saveType === "draft" && (
               <svg className="animate-spin h-4 w-4 text-gray-600" fill="none" viewBox="0 0 24 24">
@@ -88,12 +88,12 @@ export default function BlogEditorForm({ initialData }: { initialData: BlogPost 
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
               </svg>
             )}
-            {saving && saveType === "draft" ? "Saving Draft..." : "Save Draft"}
+            {saving && saveType === "draft" ? "Saving..." : "Save Draft"}
           </button>
           <button
             onClick={() => handleSave(true)}
             disabled={saving}
-            className="rounded-md bg-brand-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+            className="flex-1 sm:flex-none rounded-md bg-brand-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
           >
             {saving && saveType === "publish" && (
               <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">

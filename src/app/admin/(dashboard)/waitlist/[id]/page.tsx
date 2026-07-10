@@ -103,7 +103,7 @@ export default async function WaitlistDetailPage({ params }: { params: Promise<{
             {entry.fullName.charAt(0)}
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 font-heading">{entry.fullName}</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-gray-900 font-heading">{entry.fullName}</h1>
             <p className="text-sm text-gray-500 flex flex-wrap gap-x-3 gap-y-1 mt-1">
               <span className="capitalize font-semibold text-brand-700">{entry.role}</span>
               <span>•</span>
