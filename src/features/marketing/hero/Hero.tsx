@@ -43,7 +43,7 @@ export function Hero() {
 
             <Stagger className="relative z-10" stagger={0.1}>
               <StaggerItem>
-                <h1 className="text-[2.6rem] font-bold leading-[1.03] tracking-tight text-brand-950 sm:text-[3.25rem] lg:text-[3.85rem]">
+                <h1 className="text-[2.25rem] font-bold leading-[1.03] tracking-tight text-brand-950 sm:text-[3.25rem] lg:text-[3.85rem]">
                   A{" "}
                   <span className="relative inline-block">
                     personal
@@ -64,7 +64,7 @@ export function Hero() {
                   </span>{" "}
                   doctor
                   <br />
-                  for every patient,
+                  through chat for every patient,
                   <br />
                   <span className="font-accent text-[1.1em] font-semibold leading-none text-brand-700">
                     anywhere on earth
@@ -81,7 +81,7 @@ export function Hero() {
               </StaggerItem>
 
               <StaggerItem className="mt-7">
-                <div className="grid max-w-[22rem] grid-cols-2 gap-2 sm:max-w-none sm:inline-grid sm:gap-3">
+                <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
                   <StoreButton
                     href="#app-store"
                     icon={AppleIcon}
@@ -120,7 +120,7 @@ export function Hero() {
             y={30}
             delay={0.2}
           >
-            <PhoneMockup className="w-[92vw] max-w-[380px] sm:w-[420px] sm:max-w-[420px] lg:w-[430px] lg:max-w-[430px]" />
+            <PhoneMockup className="mx-auto w-full max-w-[320px] sm:w-[420px] sm:max-w-[420px] lg:w-[430px] lg:max-w-[430px]" />
           </Reveal>
 
           {/* Three cards — bottom-left, separated by teal gaps */}

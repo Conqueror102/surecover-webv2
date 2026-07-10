@@ -16,18 +16,9 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
     title: "Platform",
     links: [
       { label: "Find a Doctor", href: "/find-a-doctor" },
-      { label: "How it works", href: "#how-it-works" },
-      { label: "Get Started", href: "/get-started" },
-      { label: "Pricing", href: "/pricing" },
-    ],
-  },
-  {
-    title: "Providers",
-    links: [
       { label: "For Doctors", href: "/for-doctors" },
       { label: "For Pharmacies", href: "/for-pharmacies" },
       { label: "For Hospitals", href: "/for-hospitals" },
-      { label: "Apply as a Doctor", href: "/for-doctors" },
     ],
   },
   {
@@ -51,10 +42,9 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
 ];
 
 const socials: { icon: IconSvgElement; href: string; label: string }[] = [
-  { icon: NewTwitterIcon, href: "https://x.com", label: "X / Twitter" },
-  { icon: Linkedin01Icon, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: InstagramIcon, href: "https://instagram.com", label: "Instagram" },
-  { icon: WhatsappIcon, href: "https://wa.me/", label: "WhatsApp" },
+  { icon: NewTwitterIcon, href: "https://x.com/surecova", label: "X / Twitter" },
+  { icon: Linkedin01Icon, href: "https://www.linkedin.com/company/surecova/", label: "LinkedIn" },
+  { icon: WhatsappIcon, href: "https://wa.me/2349030095542", label: "WhatsApp" },
 ];
 
 export function Footer() {
@@ -110,7 +100,7 @@ export function Footer() {
 
       <Container className="relative">
         {/* Links */}
-        <div className="grid gap-10 pb-14 pt-8 md:grid-cols-2 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
+        <div className="grid gap-10 pb-14 pt-8 md:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
           {/* Brand column */}
           <div className="lg:pr-6">
             <Logo inverted />

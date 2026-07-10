@@ -8,16 +8,14 @@ import type { IconSvgElement } from "@hugeicons/react";
 /** Copy + data for the hero section (adapted from the sureCova content doc). */
 export const heroContent = {
   eyebrow: "Chronic Care Platform",
-  // Headline is split so one phrase can render in the accent (Caveat) font.
   headline: {
-    lead: "A personal doctor for every patient,",
+    lead: "A personal doctor through chat for every patient,",
     accent: "anywhere on earth",
   },
   subtitle:
     "sureCova connects you to a specialist who fits your exact condition — not just the closest available option. One personal doctor, verified and cross-border, managing your care for good.",
   stats: [
-    { value: "50+", label: "Countries served" },
-    { value: "4.9", label: "Avg. patient rating" },
+    { value: "50+", label: "Countries, ready" },
   ],
 } as const;
 

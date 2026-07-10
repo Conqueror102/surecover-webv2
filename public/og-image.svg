@@ -1,0 +1,81 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(885 92) rotate(128) scale(548 426)">
+      <stop stop-color="#39E6A1" stop-opacity="0.7"/>
+      <stop offset="0.42" stop-color="#079A90" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#032F35" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(214 522) rotate(-28) scale(430 296)">
+      <stop stop-color="#B9F6E6" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#B9F6E6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="base" x1="61" y1="39" x2="1146" y2="601" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#042F35"/>
+      <stop offset="0.44" stop-color="#00616A"/>
+      <stop offset="1" stop-color="#021D24"/>
+    </linearGradient>
+    <linearGradient id="card" x1="118" y1="106" x2="1035" y2="533" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="softShadow" x="31" y="51" width="1138" height="570" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="28"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.005 0 0 0 0 0.05 0 0 0 0 0.055 0 0 0 0.34 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#base)"/>
+  <rect width="1200" height="630" fill="url(#glowA)"/>
+  <rect width="1200" height="630" fill="url(#glowB)"/>
+  <g opacity="0.16">
+    <path d="M60 172H1140" stroke="white"/>
+    <path d="M60 282H1140" stroke="white"/>
+    <path d="M60 392H1140" stroke="white"/>
+    <path d="M60 502H1140" stroke="white"/>
+    <path d="M180 64V566" stroke="white"/>
+    <path d="M390 64V566" stroke="white"/>
+    <path d="M600 64V566" stroke="white"/>
+    <path d="M810 64V566" stroke="white"/>
+    <path d="M1020 64V566" stroke="white"/>
+  </g>
+  <g filter="url(#softShadow)">
+    <rect x="86" y="86" width="1028" height="454" rx="38" fill="url(#card)" stroke="white" stroke-opacity="0.18"/>
+  </g>
+  <g transform="translate(136 128)">
+    <rect width="128" height="128" rx="32" fill="#003F48"/>
+    <rect x="1" y="1" width="126" height="126" rx="31" stroke="white" stroke-opacity="0.18" stroke-width="2"/>
+    <path d="M39 31C44 75 84 75 89 31" stroke="white" stroke-width="14" stroke-linecap="round"/>
+    <path d="M39 97C44 53 84 53 89 97" stroke="white" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <text x="136" y="315" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="800" letter-spacing="0">sureCova</text>
+  <text x="136" y="382" fill="#D7FFF4" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="0">Personal doctors for patients,</text>
+  <text x="136" y="430" fill="#D7FFF4" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="0">anywhere on earth.</text>
+  <g transform="translate(136 474)">
+    <rect width="172" height="44" rx="22" fill="white" fill-opacity="0.14" stroke="white" stroke-opacity="0.2"/>
+    <circle cx="25" cy="22" r="6" fill="#50F0B4"/>
+    <text x="44" y="29" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Verified care</text>
+  </g>
+  <g transform="translate(326 474)">
+    <rect width="206" height="44" rx="22" fill="white" fill-opacity="0.14" stroke="white" stroke-opacity="0.2"/>
+    <circle cx="25" cy="22" r="6" fill="#50F0B4"/>
+    <text x="44" y="29" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Cross-border access</text>
+  </g>
+  <g transform="translate(741 148)">
+    <rect width="284" height="330" rx="34" fill="#F7FFFC"/>
+    <rect x="24" y="28" width="236" height="58" rx="20" fill="#DDF9EF"/>
+    <circle cx="58" cy="57" r="16" fill="#008071"/>
+    <rect x="88" y="47" width="112" height="12" rx="6" fill="#00706C"/>
+    <rect x="24" y="113" width="236" height="58" rx="18" fill="#EEF7F5"/>
+    <circle cx="58" cy="142" r="16" fill="#072E36"/>
+    <rect x="88" y="132" width="138" height="12" rx="6" fill="#829E9C"/>
+    <rect x="24" y="198" width="236" height="86" rx="22" fill="#043B42"/>
+    <text x="48" y="246" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800">Continuity</text>
+    <path d="M210 242C225 242 237 230 237 215" stroke="#52F2B9" stroke-width="8" stroke-linecap="round"/>
+    <path d="M210 242C225 242 237 254 237 269" stroke="#52F2B9" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

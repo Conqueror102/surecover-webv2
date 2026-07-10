@@ -13,6 +13,8 @@ export type Field = {
   placeholder?: string;
   options?: string[];
   full?: boolean;
+  required?: boolean;
+  accept?: string;
 };
 
 export type Step = {
@@ -79,6 +81,14 @@ export const applyConfigs: Record<string, ApplyConfig> = {
             ],
           },
           { id: "years", label: "Years in practice", type: "number", placeholder: "12" },
+          {
+            id: "licenseDocument",
+            label: "License document",
+            type: "file",
+            accept: ".pdf,.jpg,.jpeg,.png,.webp",
+            required: false,
+            full: true,
+          },
         ],
       },
       {
@@ -183,6 +193,14 @@ export const applyConfigs: Record<string, ApplyConfig> = {
             label: "PCN premises registration number",
             type: "text",
             placeholder: "Premises no.",
+          },
+          {
+            id: "pcnDocument",
+            label: "PCN certificate or license document",
+            type: "file",
+            accept: ".pdf,.jpg,.jpeg,.png,.webp",
+            required: false,
+            full: true,
           },
         ],
       },

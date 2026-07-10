@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Poppins, Bricolage_Grotesque, Caveat } from "next/font/google";
 import "./globals.css";
 
-// Body / normal text
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
@@ -10,14 +9,12 @@ const poppins = Poppins({
   display: "swap",
 });
 
-// Main / display font for headings (variable: optical size 12–96, weight 200–800)
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
 });
 
-// Accent font for key words / highlighted text
 const caveat = Caveat({
   variable: "--font-caveat",
   subsets: ["latin"],
@@ -25,10 +22,73 @@ const caveat = Caveat({
   display: "swap",
 });
 
+const title = "sureCova - A personal doctor for every patient, anywhere on earth";
+const description =
+  "sureCova connects you to a personal doctor anywhere in the world - verified specialists, cross-border care, and legal prescriptions for chronic conditions and beyond.";
+
 export const metadata: Metadata = {
-  title: "sureCova — A personal doctor for every patient, anywhere on earth",
-  description:
-    "sureCova connects you to a personal doctor anywhere in the world — verified specialists, cross-border care, and legal prescriptions for chronic conditions and beyond.",
+  metadataBase: new URL("https://surecova.com"),
+  title,
+  description,
+  keywords: [
+    "telemedicine",
+    "online doctor",
+    "cross-border healthcare",
+    "virtual healthcare",
+    "chronic condition management",
+    "international doctor app",
+    "digital health",
+    "online prescriptions",
+    "telehealth platform",
+    "medical consultations",
+    "global healthcare",
+  ],
+  authors: [{ name: "CareCova Limited" }],
+  creator: "sureCova",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: "/",
+  },
+  verification: {
+    google: "ADD_YOUR_GOOGLE_CONSOLE_VERIFICATION_KEY_HERE",
+  },
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
+  openGraph: {
+    title,
+    description,
+    url: "https://surecova.com",
+    siteName: "sureCova",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "sureCova social preview",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
@@ -41,7 +101,7 @@ export default function RootLayout({
       lang="en"
       className={`${poppins.variable} ${bricolage.variable} ${caveat.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col overflow-x-hidden">{children}</body>
     </html>
   );
 }

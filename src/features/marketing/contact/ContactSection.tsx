@@ -40,8 +40,8 @@ const contacts: Contact[] = [
   {
     icon: WhatsappIcon,
     label: "WhatsApp — Fastest response",
-    value: "Chat with us on WhatsApp →",
-    href: "https://wa.me/",
+    value: "09030095542 →",
+    href: "https://wa.me/2349030095542",
   },
   {
     icon: Certificate01Icon,
@@ -118,51 +118,26 @@ export function ContactSection() {
             </ul>
           </Reveal>
 
-          {/* Right: form card */}
-          <Reveal className="rounded-[2rem] bg-brand-50 p-6 sm:p-9" delay={0.1}>
-            <form className="space-y-5">
-              {fields.map((field) => (
-                <div key={field.id}>
-                  <label
-                    htmlFor={field.id}
-                    className="mb-2 block text-sm font-medium text-brand-950"
-                  >
-                    {field.label}
-                  </label>
-                  <input
-                    id={field.id}
-                    name={field.id}
-                    type={field.type}
-                    placeholder={field.placeholder}
-                    className="w-full rounded-xl border border-brand-100 bg-white px-4 py-3 text-[15px] text-brand-950 placeholder:text-brand-950/35 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/30"
-                  />
-                </div>
-              ))}
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="mb-2 block text-sm font-medium text-brand-950"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={4}
-                  placeholder="Write your message here"
-                  className="w-full resize-none rounded-xl border border-brand-100 bg-white px-4 py-3 text-[15px] text-brand-950 placeholder:text-brand-950/35 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/30"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-950 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-brand-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+          {/* Right: Direct Mail CTA */}
+          <Reveal className="flex flex-col items-center justify-center rounded-[2rem] bg-brand-950 p-8 text-center text-white sm:p-12" delay={0.1}>
+            <div className="grid h-20 w-20 place-items-center rounded-full bg-brand-800/40 ring-8 ring-brand-800/20">
+              <HugeiconsIcon icon={Mail01Icon} size={36} className="text-brand-300" strokeWidth={1.5} />
+            </div>
+            <h3 className="mt-8 text-2xl font-bold tracking-tight sm:text-3xl">
+              Drop us a line
+            </h3>
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-brand-100/70">
+              Skip the forms. Click below to open your preferred email client and send us a direct message at <span className="font-semibold text-white">hello@surecova.com</span>.
+            </p>
+            <div className="mt-10 w-full sm:w-auto">
+              <a
+                href="mailto:hello@surecova.com"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-[15px] font-semibold text-white shadow-xl shadow-brand-500/20 transition-all hover:bg-brand-400 hover:shadow-brand-500/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-950 sm:w-auto"
               >
-                Send Message
-                <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
-              </button>
-            </form>
+                Send Email Now
+                <HugeiconsIcon icon={ArrowRight01Icon} size={20} strokeWidth={2} />
+              </a>
+            </div>
           </Reveal>
         </div>
       </Container>

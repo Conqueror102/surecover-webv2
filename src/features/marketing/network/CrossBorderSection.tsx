@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
@@ -6,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/motion/Reveal";
 import { FlagsMarquee } from "./FlagsMarquee";
+import { motion } from "framer-motion";
 
 type Node = {
   initials: string;
@@ -20,14 +23,14 @@ type Node = {
 
 // Doctors radiate from the left, patients from the right; the hub sits at 50/50.
 const nodes: Node[] = [
-  { initials: "AO", name: "Dr. Adaeze Okoro", role: "doctor", img: "/doc1.jpg", x: 24, y: 16 },
-  { initials: "KM", name: "Dr. Kwame Mensah", role: "doctor", img: "/doc2.jpg", x: 8, y: 45 },
-  { initials: "SB", name: "Dr. Sara Bello", role: "doctor", img: "/doc4.jpg", x: 17, y: 74 },
-  { initials: "JA", name: "Dr. John Ade", role: "doctor", img: "/doc5.jpg", x: 39, y: 90 },
-  { initials: "MG", name: "Maria Gomez", role: "patient", img: "/user1.jpg", x: 76, y: 16 },
-  { initials: "TA", name: "Tunde Alabi", role: "patient", img: "/user2.jpg", x: 92, y: 45 },
-  { initials: "LW", name: "Li Wei", role: "patient", img: "/user3.jpg", x: 83, y: 74 },
-  { initials: "SK", name: "Sam Koch", role: "patient", img: "/user4.jpg", x: 61, y: 90 },
+  { initials: "AO", name: "Dr. Adaeze Okoro", role: "doctor", img: "/doc1.jpg", x: 26, y: 18 },
+  { initials: "KM", name: "Dr. Kwame Mensah", role: "doctor", img: "/doc2.jpg", x: 12, y: 46 },
+  { initials: "SB", name: "Dr. Sara Bello", role: "doctor", img: "/doc4.jpg", x: 22, y: 76 },
+  { initials: "JA", name: "Dr. John Ade", role: "doctor", img: "/doc5.jpg", x: 40, y: 88 },
+  { initials: "MG", name: "Maria Gomez", role: "patient", img: "/user1.jpg", x: 74, y: 18 },
+  { initials: "TA", name: "Tunde Alabi", role: "patient", img: "/user2.jpg", x: 88, y: 46 },
+  { initials: "LW", name: "Li Wei", role: "patient", img: "/user3.jpg", x: 78, y: 76 },
+  { initials: "SK", name: "Sam Koch", role: "patient", img: "/user4.jpg", x: 60, y: 88 },
 ];
 
 const CENTER = { x: 50, y: 50 };
@@ -78,7 +81,7 @@ export function CrossBorderSection() {
         </Reveal>
 
         {/* Network hub */}
-        <div className="relative mt-8 h-[440px] sm:h-[520px] lg:h-[560px]">
+        <div className="relative mt-8 mx-auto w-full max-w-[900px] h-[360px] sm:h-[480px] lg:h-[560px]">
           {/* World map backdrop */}
           <div
             aria-hidden="true"
@@ -116,6 +119,25 @@ export function CrossBorderSection() {
                 vectorEffect="non-scaling-stroke"
               />
             ))}
+            {nodes.map((node, i) => (
+              <motion.path
+                key={`pulse-${node.name}`}
+                d={linkPath(node.x, node.y)}
+                fill="none"
+                stroke="var(--brand-400)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+                initial={{ pathLength: 0, pathOffset: 0, opacity: 0 }}
+                animate={{ pathLength: 0.15, pathOffset: 1, opacity: [0, 1, 0] }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "linear",
+                  delay: i * 0.3,
+                }}
+              />
+            ))}
           </svg>
 
           {/* Avatars */}
@@ -128,7 +150,7 @@ export function CrossBorderSection() {
             >
               <div
                 className={cn(
-                  "relative grid h-14 w-14 place-items-center overflow-hidden rounded-full text-sm font-semibold shadow-lg ring-4 ring-white sm:h-16 sm:w-16",
+                  "relative grid h-11 w-11 place-items-center overflow-hidden rounded-full text-xs font-semibold shadow-lg ring-[3px] ring-white sm:h-14 sm:w-14 sm:text-sm lg:h-16 lg:w-16 lg:ring-4",
                   node.role === "doctor"
                     ? "bg-brand-100 text-brand-800"
                     : "bg-brand-50 text-brand-600"
@@ -154,13 +176,13 @@ export function CrossBorderSection() {
             <div className="relative grid h-24 w-24 place-items-center rounded-full">
               <span className="absolute inset-0 rounded-full bg-brand-200/40" />
               <span className="absolute inset-2 rounded-full bg-brand-100/70" />
-              <div className="relative h-16 w-16 overflow-hidden rounded-full shadow-xl shadow-brand-900/30 ring-4 ring-white">
+              <div className="relative h-14 w-14 overflow-hidden rounded-full shadow-xl shadow-brand-900/30 ring-4 ring-white sm:h-16 sm:w-16">
                 <Image
                   src="/logo.png"
                   alt="sureCova"
                   fill
-                  sizes="64px"
-                  className="scale-[4.2] object-cover"
+                  sizes="384px"
+                  className="object-cover scale-[1.25]"
                 />
               </div>
             </div>

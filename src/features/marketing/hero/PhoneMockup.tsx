@@ -47,6 +47,13 @@ const specialists: {
     status: "Online",
     online: true,
   },
+  {
+    initials: "EI",
+    name: "Dr. Ekaete Iwe",
+    specialty: "Psychiatrist",
+    status: "Online",
+    online: true,
+  },
 ];
 
 /** Stylised sureCova app screen shown inside a phone frame in the hero. */
@@ -54,12 +61,12 @@ export function PhoneMockup({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative w-[300px] rounded-[3rem] bg-brand-950 p-3 shadow-2xl shadow-brand-900/30 sm:w-[340px] lg:w-[376px]",
+        "relative w-[300px] rounded-[3rem] bg-brand-950 border-[6px] border-brand-800 p-3 shadow-2xl shadow-brand-900/30 sm:w-[340px] lg:w-[376px]",
         className
       )}
     >
       {/* Screen */}
-      <div className="relative overflow-hidden rounded-[2.1rem] bg-brand-50/60">
+      <div className="relative overflow-hidden rounded-[2.1rem] bg-brand-50/60 pb-4">
         {/* Notch */}
         <div className="absolute left-1/2 top-2 z-10 h-6 w-28 -translate-x-1/2 rounded-full bg-brand-950" />
 
@@ -72,7 +79,7 @@ export function PhoneMockup({ className }: { className?: string }) {
           </span>
         </div>
 
-        <div className="space-y-4 p-4">
+        <div className="space-y-4 p-4 pb-8">
           {/* Header */}
           <div className="flex items-center justify-between px-1 pt-2">
             <div>

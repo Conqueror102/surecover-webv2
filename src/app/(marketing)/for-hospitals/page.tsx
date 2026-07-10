@@ -177,7 +177,7 @@ export default function ForHospitalsPage() {
             </Stagger>
 
             {/* Revenue split */}
-            <div className="mt-6 grid gap-8 rounded-[1.75rem] bg-white p-8 ring-1 ring-brand-100 sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+            <div className="mt-6 grid gap-8 rounded-[1.75rem] bg-white p-8 ring-1 ring-brand-100 items-start sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-14">
               <div>
                 <h3 className="text-xl font-bold text-brand-950">
                   How revenue is split

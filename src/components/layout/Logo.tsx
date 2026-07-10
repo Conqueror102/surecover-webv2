@@ -27,9 +27,9 @@ export function Logo({ className, inverted = false }: LogoProps) {
           src="/logo.png"
           alt=""
           fill
-          sizes="40px"
+          sizes="256px"
           priority
-          className="object-contain"
+          className="object-cover scale-[1.25]"
         />
       </span>
       <span

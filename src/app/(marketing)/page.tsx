@@ -12,9 +12,9 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-white">
       <Hero />
-      <WaitlistSection />
       <CrossBorderSection />
       <ManagesSection />
+      <WaitlistSection />
       <HowItWorksSection />
       <FindDoctorSection />
       <AboutSection />

@@ -78,11 +78,9 @@ export function ManagesSection() {
                 What sureCova Manages
               </span>
               <h2 className="mt-3 text-3xl font-bold leading-[1.12] tracking-tight text-brand-950 sm:text-4xl">
-                Care for every
-                <br />
-                condition you{" "}
+                Care for every{" "}
                 <span className="font-accent text-[1.12em] font-semibold text-brand-500">
-                  carry.
+                  condition.
                 </span>
               </h2>
             </div>
