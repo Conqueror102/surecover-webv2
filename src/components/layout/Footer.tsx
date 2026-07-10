@@ -44,6 +44,7 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
 const socials: { icon: IconSvgElement; href: string; label: string }[] = [
   { icon: NewTwitterIcon, href: "https://x.com/surecova", label: "X / Twitter" },
   { icon: Linkedin01Icon, href: "https://www.linkedin.com/company/surecova/", label: "LinkedIn" },
+  { icon: InstagramIcon, href: "https://www.instagram.com/surecova?igsh=MWdwM25yOWtyM2g2Yg%3D%3D&utm_source=qr", label: "Instagram" },
   { icon: WhatsappIcon, href: "https://wa.me/2349030095542", label: "WhatsApp" },
 ];
 

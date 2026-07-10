@@ -27,8 +27,14 @@ const title = "sureCova - A personal doctor for every patient, anywhere on earth
 const description =
   "sureCova connects you to a personal doctor anywhere in the world - verified specialists, cross-border care, and legal prescriptions for chronic conditions and beyond.";
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL 
+  ? new URL(process.env.NEXT_PUBLIC_APP_URL)
+  : process.env.VERCEL_URL
+  ? new URL(`https://${process.env.VERCEL_URL}`)
+  : new URL("http://localhost:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://surecova.com"),
+  metadataBase: appUrl,
   title,
   description,
   keywords: [

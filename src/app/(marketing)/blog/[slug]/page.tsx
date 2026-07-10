@@ -8,6 +8,7 @@ import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/ui/Container";
 import { PostCard } from "@/features/blog/PostCard";
 import { getPrisma } from "@/lib/prisma";
+import { ShareButtons } from "@/features/blog/ShareButtons";
 
 export const dynamic = 'force-dynamic';
 
@@ -21,9 +22,28 @@ export async function generateMetadata({
   const post = await prisma.blogPost.findUnique({ where: { slug } });
   
   if (!post || !post.published) return { title: "Article not found | sureCova" };
+  
+  const ogImage = post.coverImage || "/og-image.png";
+  
   return { 
     title: post.seoTitle || `${post.title} | sureCova Blog`, 
-    description: post.seoDescription || post.excerpt 
+    description: post.seoDescription || post.excerpt || "",
+    openGraph: {
+      title: post.seoTitle || `${post.title} | sureCova Blog`,
+      description: post.seoDescription || post.excerpt || "",
+      images: [
+        {
+          url: ogImage,
+          alt: post.title,
+        }
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.seoTitle || `${post.title} | sureCova Blog`,
+      description: post.seoDescription || post.excerpt || "",
+      images: [ogImage],
+    }
   };
 }
 
@@ -126,6 +146,8 @@ export default async function BlogPostPage({
               className="prose prose-lg prose-brand max-w-none text-brand-950/75 leading-[1.75]"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
+
+            <ShareButtons title={post.title} />
 
             {/* CTA */}
             <div className="mt-12 rounded-2xl bg-brand-950 p-7 text-white sm:p-9">
