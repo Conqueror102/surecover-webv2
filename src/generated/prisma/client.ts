@@ -46,3 +46,13 @@ export { Prisma }
  * 
  */
 export type WaitlistEntry = Prisma.WaitlistEntryModel
+/**
+ * Model BlogPost
+ * 
+ */
+export type BlogPost = Prisma.BlogPostModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel

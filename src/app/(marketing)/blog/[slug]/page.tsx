@@ -6,12 +6,10 @@ import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/ui/Container";
-import { posts, getPost, formatDate } from "@/features/blog/posts";
 import { PostCard } from "@/features/blog/PostCard";
+import { getPrisma } from "@/lib/prisma";
 
-export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -19,9 +17,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
-  if (!post) return { title: "Article not found | sureCova" };
-  return { title: `${post.title} | sureCova Blog`, description: post.excerpt };
+  const prisma = getPrisma();
+  const post = await prisma.blogPost.findUnique({ where: { slug } });
+  
+  if (!post || !post.published) return { title: "Article not found | sureCova" };
+  return { 
+    title: post.seoTitle || `${post.title} | sureCova Blog`, 
+    description: post.seoDescription || post.excerpt 
+  };
 }
 
 export default async function BlogPostPage({
@@ -30,10 +33,41 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPost(slug);
-  if (!post) notFound();
+  const prisma = getPrisma();
+  
+  const post = await prisma.blogPost.findUnique({ 
+    where: { slug },
+    include: { author: true }
+  });
+  
+  if (!post || !post.published) notFound();
 
-  const related = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  // Get related posts (just the newest 3 other posts)
+  const relatedPosts = await prisma.blogPost.findMany({
+    where: { published: true, id: { not: post.id } },
+    orderBy: { createdAt: 'desc' },
+    take: 3,
+    include: { author: true }
+  });
+
+  const related = relatedPosts.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    excerpt: p.excerpt || "",
+    category: "Article",
+    author: { 
+      name: p.author?.name || "sureCova Team", 
+      role: "Contributor", 
+      avatar: "/doc2.jpg" 
+    },
+    date: p.createdAt.toISOString(),
+    readTime: "5 min read",
+    cover: p.coverImage || "/doc1.jpg",
+    content: [],
+  }));
+
+  const authorName = post.author?.name || "sureCova Team";
+  const authorAvatar = "/doc2.jpg";
 
   return (
     <main className="bg-white pb-24">
@@ -49,7 +83,7 @@ export default async function BlogPostPage({
             </Link>
 
             <span className="mt-6 inline-block rounded-full bg-brand-50 px-3 py-1 text-[11px] font-semibold text-brand-700">
-              {post.category}
+              Article
             </span>
             <h1 className="mt-4 text-3xl font-bold leading-[1.12] tracking-tight text-brand-950 sm:text-[2.6rem]">
               {post.title}
@@ -57,56 +91,41 @@ export default async function BlogPostPage({
 
             <div className="mt-6 flex items-center gap-3">
               <img
-                src={post.author.avatar}
+                src={authorAvatar}
                 alt=""
                 className="h-11 w-11 rounded-full object-cover"
               />
               <div className="text-sm">
-                <p className="font-semibold text-brand-950">{post.author.name}</p>
+                <p className="font-semibold text-brand-950">{authorName}</p>
                 <p className="text-brand-950/50">
-                  {post.author.role} · {formatDate(post.date)} · {post.readTime}
+                  {new Date(post.createdAt).toLocaleDateString()} · 5 min read
                 </p>
               </div>
             </div>
           </div>
 
           {/* Cover */}
-          <div className="mx-auto mt-8 max-w-4xl">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1.5rem]">
-              <Image
-                src={post.cover}
-                alt={post.title}
-                fill
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover"
-                priority
-              />
+          {post.coverImage && (
+            <div className="mx-auto mt-8 max-w-4xl">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1.5rem]">
+                <Image
+                  src={post.coverImage}
+                  alt={post.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover"
+                  priority
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Body */}
           <div className="mx-auto mt-10 max-w-3xl px-5 sm:px-0">
-            {post.content.map((block, i) => {
-              if (block.type === "h2") {
-                return (
-                  <h2 key={i} className="mt-9 text-xl font-bold tracking-tight text-brand-950 sm:text-2xl">
-                    {block.text}
-                  </h2>
-                );
-              }
-              if (block.type === "quote") {
-                return (
-                  <blockquote key={i} className="my-8 border-l-4 border-brand-400 pl-5 text-lg font-medium italic leading-relaxed text-brand-900">
-                    {block.text}
-                  </blockquote>
-                );
-              }
-              return (
-                <p key={i} className="mt-5 text-[16px] leading-[1.75] text-brand-950/75">
-                  {block.text}
-                </p>
-              );
-            })}
+            <div 
+              className="prose prose-lg prose-brand max-w-none text-brand-950/75 leading-[1.75]"
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
 
             {/* CTA */}
             <div className="mt-12 rounded-2xl bg-brand-950 p-7 text-white sm:p-9">
@@ -128,20 +147,22 @@ export default async function BlogPostPage({
       </article>
 
       {/* Related */}
-      <section className="mt-16 px-4">
-        <Container className="max-w-none px-0 sm:px-0 lg:px-0">
-          <div className="px-5 sm:px-14">
-            <h2 className="text-xl font-bold tracking-tight text-brand-950">
-              Keep reading
-            </h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((p) => (
-                <PostCard key={p.slug} post={p} />
-              ))}
+      {related.length > 0 && (
+        <section className="mt-16 px-4">
+          <Container className="max-w-none px-0 sm:px-0 lg:px-0">
+            <div className="px-5 sm:px-14">
+              <h2 className="text-xl font-bold tracking-tight text-brand-950">
+                Keep reading
+              </h2>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((p) => (
+                  <PostCard key={p.slug} post={p as any} />
+                ))}
+              </div>
             </div>
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
     </main>
   );
 }

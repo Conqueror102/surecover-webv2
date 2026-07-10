@@ -23,3 +23,33 @@ model WaitlistEntry {
   @@index([role])
   @@index([createdAt])
 }
+
+model BlogPost {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  excerpt         String?
+  content         String
+  coverImage      String?
+  
+  seoTitle        String?
+  seoDescription  String?
+  
+  published       Boolean  @default(false)
+  authorId        String?
+  author          User?    @relation(fields: [authorId], references: [id])
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([slug])
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  password      String?
+  image         String?
+  role          String    @default("ADMIN") 
+  posts         BlogPost[]
+}

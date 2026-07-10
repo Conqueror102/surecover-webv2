@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Mail01Icon,
@@ -43,11 +45,15 @@ function Field({
   type,
   placeholder,
   autoComplete,
+  value,
+  onChange,
 }: {
   icon: IconSvgElement;
   type: string;
   placeholder: string;
   autoComplete?: string;
+  value: string;
+  onChange: (val: string) => void;
 }) {
   return (
     <div className="relative">
@@ -58,6 +64,9 @@ function Field({
         type={type}
         placeholder={placeholder}
         autoComplete={autoComplete}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        required
         className="w-full rounded-xl border border-brand-100 bg-white py-3 pl-11 pr-4 text-[15px] text-brand-950 placeholder:text-brand-950/35 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/25"
       />
     </div>
@@ -65,10 +74,81 @@ function Field({
 }
 
 export function AuthScreen() {
+  const router = useRouter();
   const [mode, setMode] = useState<Mode>("signin");
   const [role, setRole] = useState<Role>("patient");
   const [showPw, setShowPw] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const isSignup = mode === "signup";
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (loading) return;
+
+    setLoading(true);
+    setError("");
+
+    try {
+      if (isSignup) {
+        // Call the signup API route
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password, role }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          setError(data.error || "Failed to create account.");
+          return;
+        }
+
+        // Auto sign-in after successful registration
+        const signInRes = await signIn("credentials", {
+          email,
+          password,
+          redirect: false,
+        });
+
+        if (signInRes?.ok) {
+          router.push("/admin/waitlist");
+          router.refresh();
+          return;
+        }
+
+        // Registration succeeded but auto-login failed — redirect to sign in
+        setMode("signin");
+        setError("Account created! Please sign in.");
+      } else {
+        const res = await signIn("credentials", {
+          email,
+          password,
+          redirect: false,
+        });
+
+        if (res?.ok) {
+          router.push("/admin/waitlist");
+          router.refresh();
+          return;
+        }
+
+        setError("Invalid email or password.");
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = () => {
+    signIn("google", { callbackUrl: "/admin/waitlist" });
+  };
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-brand-50 px-4 py-10">
@@ -123,7 +203,7 @@ export function AuthScreen() {
               {/* Fields */}
               <form
                 className="mt-5 space-y-3"
-                onSubmit={(e) => e.preventDefault()}
+                onSubmit={handleSubmit}
               >
                 {isSignup && (
                   <Field
@@ -131,6 +211,8 @@ export function AuthScreen() {
                     type="text"
                     placeholder="Full name"
                     autoComplete="name"
+                    value={name}
+                    onChange={setName}
                   />
                 )}
                 <Field
@@ -138,6 +220,8 @@ export function AuthScreen() {
                   type="email"
                   placeholder="Email address"
                   autoComplete="email"
+                  value={email}
+                  onChange={setEmail}
                 />
                 <div className="relative">
                   <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-brand-950/35">
@@ -147,6 +231,9 @@ export function AuthScreen() {
                     type={showPw ? "text" : "password"}
                     placeholder="Password"
                     autoComplete={isSignup ? "new-password" : "current-password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
                     className="w-full rounded-xl border border-brand-100 bg-white py-3 pl-11 pr-11 text-[15px] text-brand-950 placeholder:text-brand-950/35 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/25"
                   />
                   <button
@@ -162,6 +249,12 @@ export function AuthScreen() {
                     />
                   </button>
                 </div>
+
+                {error && (
+                  <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
+                    {error}
+                  </div>
+                )}
 
                 {!isSignup && (
                   <div className="flex justify-end">
@@ -185,10 +278,13 @@ export function AuthScreen() {
                 ) : (
                   <button
                     type="submit"
-                    className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-brand-950 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800"
+                    disabled={loading}
+                    className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-brand-950 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {isSignup ? "Create account" : "Sign in"}
-                    <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
+                    {loading
+                      ? (isSignup ? "Creating account…" : "Signing in…")
+                      : (isSignup ? "Create account" : "Sign in")}
+                    {!loading && <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />}
                   </button>
                 )}
               </form>
@@ -201,6 +297,7 @@ export function AuthScreen() {
               </div>
               <button
                 type="button"
+                onClick={handleGoogleSignIn}
                 className="flex w-full items-center justify-center gap-2.5 rounded-full border border-brand-100 bg-white py-3 text-sm font-medium text-brand-900 transition-colors hover:bg-brand-50"
               >
                 <HugeiconsIcon icon={GoogleIcon} size={18} strokeWidth={1.8} />
@@ -212,7 +309,10 @@ export function AuthScreen() {
                 {isSignup ? "Already have an account?" : "New to sureCova?"}{" "}
                 <button
                   type="button"
-                  onClick={() => setMode(isSignup ? "signin" : "signup")}
+                  onClick={() => {
+                    setMode(isSignup ? "signin" : "signup");
+                    setError("");
+                  }}
                   className="font-semibold text-brand-600 hover:text-brand-700"
                 >
                   {isSignup ? "Sign in" : "Create account"}

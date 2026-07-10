@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Bricolage_Grotesque, Caveat } from "next/font/google";
 import "./globals.css";
+import { Providers } from "@/components/Providers";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -62,11 +63,6 @@ export const metadata: Metadata = {
   verification: {
     google: "ADD_YOUR_GOOGLE_CONSOLE_VERIFICATION_KEY_HERE",
   },
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
-  },
   openGraph: {
     title,
     description,
@@ -99,9 +95,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${poppins.variable} ${bricolage.variable} ${caveat.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col overflow-x-hidden">{children}</body>
+      <body suppressHydrationWarning className="flex min-h-full flex-col overflow-x-hidden">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
