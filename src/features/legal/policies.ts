@@ -21,28 +21,28 @@ export const termsPolicy: LegalPolicy = {
   eyebrow: "Patient terms",
   title: "Terms of Service",
   description:
-    "These Terms govern your use of the SureCova platform, including the mobile application, website, and all related services.",
+    "These Terms govern your use of the sureCova platform, including the mobile application, website, and all related services.",
   effectiveDate: "Version 1.0 - April 2026",
   emergencyNotice:
-    "SureCova is not an emergency service. If you are experiencing a life-threatening emergency, chest pain, severe bleeding, difficulty breathing, or sudden loss of consciousness, call your national emergency number or go to the nearest emergency room immediately.",
+    "sureCova is not an emergency service. If you are experiencing a life-threatening emergency, chest pain, severe bleeding, difficulty breathing, or sudden loss of consciousness, call your national emergency number or go to the nearest emergency room immediately.",
   sections: [
     {
       title: "Introduction",
       body: [
-        'These Terms of Service ("Terms") govern your use of the SureCova platform, including the mobile application, website, and all related services (collectively, the "Service"). By creating an account, you agree to these Terms. Please read them carefully.',
-        "SureCova is operated by CareCova Technologies Limited, a company incorporated under the laws of the Federal Republic of Nigeria. Our services are currently available in Nigeria. Where legally permitted, eligible users residing outside Nigeria can access all services subject to applicable laws and licensing requirements.",
+        'These Terms of Service ("Terms") govern your use of the sureCova platform, including the mobile application, website, and all related services (collectively, the "Service"). By creating an account, you agree to these Terms. Please read them carefully.',
+        "sureCova is operated by CareCova Technologies Limited, a company incorporated under the laws of the Federal Republic of Nigeria. Our services are currently available in Nigeria. Where legally permitted, eligible users residing outside Nigeria can access all services subject to applicable laws and licensing requirements.",
       ],
     },
     {
       title: "1. Nature of the Service",
       body: [
-        "SureCova is a technology platform that connects patients with licensed medical practitioners for the purpose of chronic disease management and ongoing primary care. SureCova is not itself a medical provider.",
-        "The prescribing doctor who issues your prescription is an independent licensed medical practitioner. They exercise independent clinical judgment when reviewing your record and authorising a prescription. SureCova does not direct or influence their clinical decisions.",
+        "sureCova is a technology platform that connects patients with licensed medical practitioners for the purpose of chronic disease management and ongoing primary care. sureCova is not itself a medical provider.",
+        "The prescribing doctor who issues your prescription is an independent licensed medical practitioner. They exercise independent clinical judgment when reviewing your record and authorising a prescription. sureCova does not direct or influence their clinical decisions.",
       ],
       bullets: [
-        "SureCova is a platform connecting you to licensed doctors.",
-        "SureCova is not a substitute for emergency care. If you are experiencing a medical emergency, call your national emergency number or go to your nearest emergency facility immediately.",
-        "SureCova is not responsible for the clinical judgement or medical decisions of healthcare professionals using the platform.",
+        "sureCova is a platform connecting you to licensed doctors.",
+        "sureCova is not a substitute for emergency care. If you are experiencing a medical emergency, call your national emergency number or go to your nearest emergency facility immediately.",
+        "sureCova is not responsible for the clinical judgement or medical decisions of healthcare professionals using the platform.",
       ],
     },
     {
@@ -57,17 +57,17 @@ export const termsPolicy: LegalPolicy = {
     {
       title: "3. Your Subscription",
       body: [
-        "A SureCova subscription gives you access to ongoing chat-based consultation with your chosen personal doctor, clinical documentation of your consultations, prescription services through a locally licensed prescribing doctor, lab test ordering and result review, and your complete digital health record.",
+        "A sureCova subscription gives you access to ongoing chat-based consultation with your chosen personal doctor, clinical documentation of your consultations, prescription services through a locally licensed prescribing doctor, lab test ordering and result review, and your complete digital health record.",
         "If you subscribe to a doctor who is not licensed in your country, a cross-border service fee is added to your subscription. This fee funds a locally licensed prescribing doctor in your country who independently reviews and issues your prescriptions. Your subscription invoice will itemise this fee separately. You may cancel and choose a locally licensed doctor at any time.",
         "Subscriptions are billed monthly on the same date as your initial subscription. Payments are processed via Paystack (Nigeria/Ghana/Kenya) or Stripe (UK/International). Failed payments trigger a 7-day grace period during which your access continues. If payment is not resolved within 7 days, your account is suspended. Your medical records remain accessible throughout any suspension.",
-        "SureCova may provide AI-assisted features, including health education, consultation summaries, and administrative support. These features are intended to assist users and healthcare providers and do not replace professional medical judgement.",
-        "You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of your current billing cycle. SureCova does not provide prorated refunds for partial months, except where required by applicable consumer protection law. If a doctor becomes unavailable, SureCova will offer a prorated credit for the affected period.",
+        "sureCova may provide AI-assisted features, including health education, consultation summaries, and administrative support. These features are intended to assist users and healthcare providers and do not replace professional medical judgement.",
+        "You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of your current billing cycle. sureCova does not provide prorated refunds for partial months, except where required by applicable consumer protection law. If a doctor becomes unavailable, sureCova will offer a prorated credit for the affected period.",
       ],
     },
     {
       title: "4. Medical Records",
       body: [
-        "Your medical records are yours. SureCova maintains your records on your behalf and you have the right to access them at any time from within the app. You may request a complete export of your records in PDF format by contacting privacy@surecova.com.",
+        "Your medical records are yours. sureCova maintains your records on your behalf and you have the right to access them at any time from within the app. You may request a complete export of your records in PDF format by contacting privacy@surecova.com.",
         "Prescriptions and healthcare records are retained in accordance with applicable legal and regulatory requirements.",
       ],
     },
@@ -84,26 +84,26 @@ export const termsPolicy: LegalPolicy = {
     {
       title: "6. Prohibited Conduct",
       body: [
-        "You must not harass, threaten, or abuse any doctor or SureCova staff member; impersonate another person; use the Service to obtain prescriptions for third parties without a valid proxy relationship; attempt to circumvent our security systems; use automated tools to access the Service; or post offensive, fraudulent, or misleading content.",
-        "SureCova reserves the right to suspend, restrict, or permanently terminate your account, with or without prior notice where permitted by applicable law, if you violate these Terms, engage in fraudulent, abusive, unlawful, or deceptive conduct, misuse the Service, attempt to compromise the security or integrity of the platform, or otherwise threaten the safety, rights, or wellbeing of other users, healthcare professionals, or SureCova. Where appropriate, SureCova may also report suspected unlawful activity to relevant law enforcement or regulatory authorities. Account termination does not affect any legal obligations or rights that have accrued before termination.",
+        "You must not harass, threaten, or abuse any doctor or sureCova staff member; impersonate another person; use the Service to obtain prescriptions for third parties without a valid proxy relationship; attempt to circumvent our security systems; use automated tools to access the Service; or post offensive, fraudulent, or misleading content.",
+        "sureCova reserves the right to suspend, restrict, or permanently terminate your account, with or without prior notice where permitted by applicable law, if you violate these Terms, engage in fraudulent, abusive, unlawful, or deceptive conduct, misuse the Service, attempt to compromise the security or integrity of the platform, or otherwise threaten the safety, rights, or wellbeing of other users, healthcare professionals, or sureCova. Where appropriate, sureCova may also report suspected unlawful activity to relevant law enforcement or regulatory authorities. Account termination does not affect any legal obligations or rights that have accrued before termination.",
       ],
     },
     {
       title: "7. Service Availability",
       body: [
-        "SureCova strives to provide reliable and uninterrupted access to the Service. However, we do not guarantee that the Service will be available at all times or free from interruptions, delays, errors, or technical failures. Access to the Service may be temporarily unavailable due to scheduled maintenance, software updates, security incidents, telecommunications or internet outages, failures of third-party service providers, or events beyond our reasonable control. Where reasonably practicable, SureCova will provide advance notice of planned maintenance that is expected to significantly affect the availability of the Service.",
+        "sureCova strives to provide reliable and uninterrupted access to the Service. However, we do not guarantee that the Service will be available at all times or free from interruptions, delays, errors, or technical failures. Access to the Service may be temporarily unavailable due to scheduled maintenance, software updates, security incidents, telecommunications or internet outages, failures of third-party service providers, or events beyond our reasonable control. Where reasonably practicable, sureCova will provide advance notice of planned maintenance that is expected to significantly affect the availability of the Service.",
       ],
     },
     {
       title: "8. Limitation of Liability",
       body: [
-        "To the extent permitted by law, SureCova's liability to you is limited to the total subscription fees paid by you in the three months before the event giving rise to the claim. SureCova is not liable for the clinical decisions of doctors on the platform. SureCova is not liable for indirect, consequential, or loss of opportunity claims.",
+        "To the extent permitted by law, sureCova's liability to you is limited to the total subscription fees paid by you in the three months before the event giving rise to the claim. sureCova is not liable for the clinical decisions of doctors on the platform. sureCova is not liable for indirect, consequential, or loss of opportunity claims.",
       ],
     },
     {
       title: "9. Dispute Resolution",
       body: [
-        "If you have a dispute, concern, or claim relating to the Service or these Terms, you agree to first contact SureCova and make a good-faith effort to resolve the matter informally by emailing legal@surecova.com or another designated contact address provided by SureCova. If the dispute cannot be resolved through informal discussions within a reasonable period, either party may pursue any rights or remedies available under the applicable laws of the relevant jurisdiction. Nothing in this section limits either party's right to seek urgent legal or equitable relief where necessary or affects any statutory rights that cannot be excluded or limited by law.",
+        "If you have a dispute, concern, or claim relating to the Service or these Terms, you agree to first contact sureCova and make a good-faith effort to resolve the matter informally by emailing legal@surecova.com or another designated contact address provided by sureCova. If the dispute cannot be resolved through informal discussions within a reasonable period, either party may pursue any rights or remedies available under the applicable laws of the relevant jurisdiction. Nothing in this section limits either party's right to seek urgent legal or equitable relief where necessary or affects any statutory rights that cannot be excluded or limited by law.",
       ],
     },
     {
@@ -115,7 +115,7 @@ export const termsPolicy: LegalPolicy = {
     {
       title: "11. Contact",
       body: [
-        "SureCova takes concerns about the quality and safety of clinical care seriously. Complaints relating to healthcare services provided through the platform will be reviewed and investigated in accordance with applicable healthcare laws, regulatory requirements, and accepted professional standards. Where appropriate, complaints may be referred to the relevant treating healthcare professional, healthcare institution, or regulatory authority for further review or action.",
+        "sureCova takes concerns about the quality and safety of clinical care seriously. Complaints relating to healthcare services provided through the platform will be reviewed and investigated in accordance with applicable healthcare laws, regulatory requirements, and accepted professional standards. Where appropriate, complaints may be referred to the relevant treating healthcare professional, healthcare institution, or regulatory authority for further review or action.",
         "CareCova Limited. General: hello@surecova.com. Doctors: doctors@surecova.com. Patient Support: support@surecova.com. Privacy: privacy@surecova.com.",
       ],
     },
@@ -126,15 +126,15 @@ export const privacyPolicy: LegalPolicy = {
   eyebrow: "Patient privacy",
   title: "Privacy Policy",
   description:
-    "This Privacy Policy explains how SureCova collects, uses, stores, and protects your personal and health data.",
+    "This Privacy Policy explains how sureCova collects, uses, stores, and protects your personal and health data.",
   effectiveDate: "Version 1.0 - April 2026",
   sections: [
     {
       title: "Introduction",
       body: [
-        "This Privacy Policy explains how SureCova collects, uses, stores, and protects your personal and health data. We take data protection seriously. Your health data is among the most sensitive information in existence, and we treat it accordingly.",
+        "This Privacy Policy explains how sureCova collects, uses, stores, and protects your personal and health data. We take data protection seriously. Your health data is among the most sensitive information in existence, and we treat it accordingly.",
         "This Policy is designed to comply with applicable data protection laws, including the Nigeria Data Protection Act 2023, the EU General Data Protection Regulation (GDPR), and the UK GDPR, where applicable.",
-        "Your information may be processed or stored in countries other than your country of residence. Where required by law, SureCova implements appropriate safeguards to protect personal data transferred across borders.",
+        "Your information may be processed or stored in countries other than your country of residence. Where required by law, sureCova implements appropriate safeguards to protect personal data transferred across borders.",
       ],
     },
     {
@@ -185,11 +185,11 @@ export const privacyPolicy: LegalPolicy = {
         "Access to patient records is logged in a tamper-evident audit trail.",
         "Doctors can only access records of their own subscribed patients.",
         "Prescribing doctors can only access records of patients whose prescriptions are routed to them.",
-        "SureCova staff access to production data requires multi-factor authentication and is logged.",
+        "sureCova staff access to production data requires multi-factor authentication and is logged.",
       ],
       body: [
-        "If a personal data breach occurs that is likely to result in a risk to your rights or freedoms, SureCova will investigate the incident and notify affected individuals and relevant regulatory authorities where required by applicable law.",
-        "SureCova may use artificial intelligence to assist with functions such as clinical documentation, health education, appointment reminders, and other support services. AI-generated outputs are intended to support healthcare delivery and do not replace the independent professional judgment of licensed healthcare practitioners.",
+        "If a personal data breach occurs that is likely to result in a risk to your rights or freedoms, sureCova will investigate the incident and notify affected individuals and relevant regulatory authorities where required by applicable law.",
+        "sureCova may use artificial intelligence to assist with functions such as clinical documentation, health education, appointment reminders, and other support services. AI-generated outputs are intended to support healthcare delivery and do not replace the independent professional judgment of licensed healthcare practitioners.",
       ],
     },
     {
@@ -213,13 +213,13 @@ export const privacyPolicy: LegalPolicy = {
     {
       title: "7. Consent",
       body: [
-        "At registration, you provide explicit consent for SureCova to process your health data for the purposes described in this Policy. You may withdraw consent at any time by cancelling your subscription and requesting data deletion. Withdrawal of consent does not affect the lawfulness of prior processing.",
+        "At registration, you provide explicit consent for sureCova to process your health data for the purposes described in this Policy. You may withdraw consent at any time by cancelling your subscription and requesting data deletion. Withdrawal of consent does not affect the lawfulness of prior processing.",
       ],
     },
     {
       title: "8. Cookies",
       body: [
-        "The SureCova website uses essential cookies for session management and security. We do not use advertising or tracking cookies. Cookie preferences can be managed from your browser settings.",
+        "The sureCova website uses essential cookies for session management and security. We do not use advertising or tracking cookies. Cookie preferences can be managed from your browser settings.",
       ],
     },
     {
@@ -235,22 +235,22 @@ export const prescriptionPolicy: LegalPolicy = {
   eyebrow: "Compliance",
   title: "Prescription Policy",
   description:
-    "How SureCova issues prescriptions under a two-doctor compliance structure — what we do and do not prescribe, and how cross-border prescriptions stay legally valid.",
+    "How sureCova issues prescriptions under a two-doctor compliance structure — what we do and do not prescribe, and how cross-border prescriptions stay legally valid.",
   effectiveDate: "Last updated: 1 July 2026",
   emergencyNotice:
-    "SureCova is not an emergency medical service. If you are experiencing a medical emergency, seek immediate local emergency care.",
+    "sureCova is not an emergency medical service. If you are experiencing a medical emergency, seek immediate local emergency care.",
   sections: [
     {
       title: "1. Our Prescribing Model",
       body: [
-        "SureCova operates a two-doctor compliance structure for prescriptions. Your Personal Doctor manages your ongoing relationship, history, and care plan. A Licensed Prescribing Doctor — locally licensed in your jurisdiction — reviews and authorizes any prescription before it is issued.",
+        "sureCova operates a two-doctor compliance structure for prescriptions. Your Personal Doctor manages your ongoing relationship, history, and care plan. A Licensed Prescribing Doctor — locally licensed in your jurisdiction — reviews and authorizes any prescription before it is issued.",
         "When a prescription is clinically indicated, no prescription is issued without review and sign-off by a doctor licensed to prescribe in the patient's own country or state. Not every consultation results in a prescription, and a consultation is never a guarantee that one will be issued.",
       ],
     },
     {
       title: "2. What We Prescribe",
       body: [
-        "Prescriptions on SureCova are limited to conditions manageable through consultation, history review, and follow-up — chronic conditions such as hypertension, diabetes, thyroid disorders, and similar conditions that do not require in-person physical examination or emergency intervention.",
+        "Prescriptions on sureCova are limited to conditions manageable through consultation, history review, and follow-up — chronic conditions such as hypertension, diabetes, thyroid disorders, and similar conditions that do not require in-person physical examination or emergency intervention.",
         "We do not prescribe:",
       ],
       bullets: [
@@ -276,13 +276,13 @@ export const prescriptionPolicy: LegalPolicy = {
     {
       title: "4. Cross-Border Compliance",
       body: [
-        "Because prescribing laws differ by country and region, SureCova only issues a prescription once it has been confirmed valid under the laws of the patient's location. If local law requires an in-person consultation, additional verification, or a locally registered pharmacy for dispensing, SureCova will inform you before proceeding.",
+        "Because prescribing laws differ by country and region, sureCova only issues a prescription once it has been confirmed valid under the laws of the patient's location. If local law requires an in-person consultation, additional verification, or a locally registered pharmacy for dispensing, sureCova will inform you before proceeding.",
       ],
     },
     {
       title: "5. Where Prescriptions Are Filled",
       body: [
-        "Prescriptions are issued electronically and can generally be filled at licensed pharmacies that accept electronically issued prescriptions under applicable local law. Some jurisdictions maintain national e-prescription systems with additional requirements; SureCova will inform you if this affects your prescription.",
+        "Prescriptions are issued electronically and can generally be filled at licensed pharmacies that accept electronically issued prescriptions under applicable local law. Some jurisdictions maintain national e-prescription systems with additional requirements; sureCova will inform you if this affects your prescription.",
       ],
     },
     {
@@ -300,7 +300,7 @@ export const prescriptionPolicy: LegalPolicy = {
     {
       title: "8. Emergency Care",
       body: [
-        "SureCova is not an emergency medical service. If you are experiencing a medical emergency, seek immediate local emergency care.",
+        "sureCova is not an emergency medical service. If you are experiencing a medical emergency, seek immediate local emergency care.",
       ],
     },
     {
@@ -312,7 +312,7 @@ export const prescriptionPolicy: LegalPolicy = {
     {
       title: "10. Data and Records",
       body: [
-        "All prescriptions and the consultations behind them are retained as part of your medical record on SureCova, in line with our Privacy Policy.",
+        "All prescriptions and the consultations behind them are retained as part of your medical record on sureCova, in line with our Privacy Policy.",
       ],
     },
   ],
@@ -322,13 +322,13 @@ export const hipaaPolicy: LegalPolicy = {
   eyebrow: "HIPAA & data security",
   title: "Data Privacy & Security Standards",
   description:
-    "SureCova was built with the same rigor around patient data protection that regulations like HIPAA (US), GDPR (EU), and NDPR (Nigeria) require — regardless of where our patients are located.",
+    "sureCova was built with the same rigor around patient data protection that regulations like HIPAA (US), GDPR (EU), and NDPR (Nigeria) require — regardless of where our patients are located.",
   effectiveDate: "Last updated: 1 July 2026",
   sections: [
     {
       title: "Overview",
       body: [
-        "SureCova was built with the same rigor around patient data protection that regulations like HIPAA (US), GDPR (EU), and NDPR (Nigeria) require, regardless of where our patients are located.",
+        "sureCova was built with the same rigor around patient data protection that regulations like HIPAA (US), GDPR (EU), and NDPR (Nigeria) require, regardless of where our patients are located.",
       ],
     },
     {
@@ -348,19 +348,19 @@ export const hipaaPolicy: LegalPolicy = {
     {
       title: "Cross-Border Data Transfers",
       body: [
-        "Because SureCova supports cross-border care, patient data may be processed or accessed across jurisdictions. This only occurs with appropriate safeguards in place, and in compliance with applicable data protection laws governing cross-border transfer of health information.",
+        "Because sureCova supports cross-border care, patient data may be processed or accessed across jurisdictions. This only occurs with appropriate safeguards in place, and in compliance with applicable data protection laws governing cross-border transfer of health information.",
       ],
     },
     {
       title: "Infrastructure & Vendors",
       body: [
-        "SureCova relies on cloud infrastructure and third-party service providers to operate the platform. All such providers are contractually required to protect patient information in line with the standards set out in this policy.",
+        "sureCova relies on cloud infrastructure and third-party service providers to operate the platform. All such providers are contractually required to protect patient information in line with the standards set out in this policy.",
       ],
     },
     {
       title: "Jurisdictional Compliance",
       body: [
-        "SureCova complies with the data protection laws applicable to the jurisdictions in which it operates. We implement privacy and security safeguards aligned with internationally recognized standards, including principles reflected in Nigeria's Data Protection Regulation (NDPR), the EU General Data Protection Regulation (GDPR) where applicable, and HIPAA-aligned safeguards for relevant US-connected healthcare data.",
+        "sureCova complies with the data protection laws applicable to the jurisdictions in which it operates. We implement privacy and security safeguards aligned with internationally recognized standards, including principles reflected in Nigeria's Data Protection Regulation (NDPR), the EU General Data Protection Regulation (GDPR) where applicable, and HIPAA-aligned safeguards for relevant US-connected healthcare data.",
       ],
     },
     {

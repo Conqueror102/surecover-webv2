@@ -130,7 +130,7 @@ export default function ForDoctorsPage() {
               <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
                 {[
                   { value: "48–72h", label: "To go live" },
-                  { value: "85%", label: "You keep" },
+                  { value: "80%", label: "You keep" },
                   { value: "Global", label: "Patient base" },
                 ].map((s) => (
                   <div key={s.label}>

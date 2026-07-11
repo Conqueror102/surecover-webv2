@@ -5,7 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Coins01Icon, UserGroupIcon } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/ui/Container";
 
-const PLATFORM_FEE = 0.15;
+const PLATFORM_FEE = 0.20;
 const fmt = (n: number) => "$" + Math.round(n).toLocaleString();
 
 function SliderRow({
